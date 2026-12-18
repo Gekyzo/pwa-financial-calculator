@@ -1006,16 +1006,26 @@ body {
     }
   }
   @media (min-height: 660px) and (max-width: 740px) {
+    main:has(.calc:not([hidden])) {
+      --gutter: max(4vw, 50vw - 280px);
+      width: 100%;
+      max-width: none;
+      padding-inline: var(--gutter);
+    }
     #output .result-strip {
       display: block;
       grid-row: 1;
       position: sticky;
-      /* Cover the scroll container’s top padding and the card’s rounded corners. */
+      /* Pin the result flush with the top edge of the scroll area. */
       top: calc(-1 * var(--main-inset));
-      padding-block: 12px;
-      margin-block: -12px;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-bottom: 12px;
+      margin-bottom: -12px;
       background: var(--page);
       z-index: 2;
+    }
+    #output .hero {
+      border-radius: 0;
     }
     .form :focus {
       scroll-margin-top: 155px;

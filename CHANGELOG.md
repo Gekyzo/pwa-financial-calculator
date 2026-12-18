@@ -4,7 +4,9 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-- Share the cached Sprout SVG across the favicon, header and onboarding.
+- Give sticky mobile results an opaque backing independent of stale result opacity.
+- Move compact navigation below the scroll area and hide the brand at widths up to 560px.
+- Share the cached Sprout SVG across the favicon, wide-screen header and onboarding.
 - Build an offline Android App Bundle with local WebView assets and system JSON document pickers.
 
 ## 0.1.14 - 2026-12-18

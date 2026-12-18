@@ -90,7 +90,7 @@ function resultsView(out, values) {
       t('workspace.interestPrincipalAnnualRateYears') +
       '</p>';
   if (id === 'invest') breakdown += `<p class="assumptions">${t('workspace.investAssumptions')}</p>`;
-  return `<section class="hero ${id}"><h2>${t('result.' + main.key)}</h2><b>${display(main)}</b></section><section class="panel breakdown">${breakdown}</section>`;
+  return `<div class="result-strip"><section class="hero ${id}"><h2>${t('result.' + main.key)}</h2><b>${display(main)}</b></section></div><section class="panel breakdown">${breakdown}</section>`;
 }
 
 function scheduleView({ columns, rows }, values) {

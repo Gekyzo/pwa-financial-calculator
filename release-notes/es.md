@@ -4,7 +4,9 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-- El nuevo icono de un brote verde aparece en la pestaña del navegador, la cabecera y la guía de bienvenida.
+- Al desplazarte en el móvil, los campos del formulario ya no se ven detrás del resultado fijo.
+- En el móvil, cambia de calculadora y abre Guardados o Ajustes desde la parte inferior de la pantalla.
+- El nuevo icono de un brote verde aparece en la pestaña del navegador, la cabecera de escritorio y la guía de bienvenida.
 - La versión para Android funciona sin conexión desde el primer inicio y guarda las copias donde elijas.
 
 ## 0.1.14 - 2026-12-18

@@ -4,7 +4,9 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-- A green sprout now marks the browser tab, page header and welcome tour.
+- Form fields no longer show through the pinned result as you scroll on mobile.
+- On phones, switch calculators and open Saved or Settings from the bottom of the screen.
+- A green sprout now marks the browser tab, desktop header and welcome tour.
 - The Android edition works offline from the first launch and saves backups where you choose.
 
 ## 0.1.14 - 2026-12-18

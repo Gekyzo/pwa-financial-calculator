@@ -5,7 +5,7 @@ Rules of `src/sections.js`, `src/modules.js`, `src/onboarding.js` and the views 
 
 ## Size classes
 
-The header holds calculator tabs and shortcuts to Saved and Settings. It wraps on tablets and uses a native picker on narrow phones. The workspace pairs inputs with results above 740px. On smaller screens the headline result precedes the inputs and stays visible while adjusting values on taller phones. The layout respects safe areas, handedness and reduced motion.
+The header holds calculator tabs and shortcuts to Saved and Settings. It wraps on tablets. At 560px and below, hide the brand and keep the native calculator picker, Saved and Settings in a single row below the scrolling content, above the bottom safe area. The workspace pairs inputs with results above 740px. On smaller screens the headline result precedes the inputs and stays visible while adjusting values on taller phones. The pinned result has an opaque backdrop up to the top of the scroll area, even when invalid input dims the last valid result. The layout respects safe areas, handedness and reduced motion.
 
 ## Navigation
 

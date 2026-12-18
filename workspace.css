@@ -413,6 +413,9 @@ body {
     grid-template-rows: auto 1fr;
     min-width: 0;
   }
+  .result-strip {
+    display: contents;
+  }
   .hero {
     background: var(--sky);
     border: none;
@@ -764,8 +767,9 @@ body {
       display: none;
     }
     main {
-      padding-top: 26px;
-      scroll-padding-top: 26px;
+      --main-inset: 26px;
+      padding-top: var(--main-inset);
+      scroll-padding-top: var(--main-inset);
     }
     .choices button {
       padding: 6px 9px;
@@ -848,22 +852,46 @@ body {
     }
   }
   @media (max-width: 560px) {
+    .app-header {
+      order: 1;
+      flex: none;
+      border-top: 1px solid var(--line);
+      border-bottom: 0;
+    }
+    .top {
+      flex-wrap: nowrap;
+      padding-block: 8px;
+    }
+    .top .brand,
     nav {
       display: none;
     }
     .compact {
       display: block;
-      padding: 0 4% 12px;
+      flex: 1;
+      min-width: 0;
     }
     .compact .picker {
       margin: 0;
     }
-    .compact select {
-      padding: 8px;
-      width: 62%;
+    .compact .picker span {
+      position: absolute;
+      clip-path: inset(50%);
     }
-    .brand {
-      font-size: 21px;
+    .compact select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 8px;
+      font-size: 16px;
+    }
+    .compact select,
+    .utilities > * {
+      min-height: 44px;
+    }
+    .utilities > * {
+      min-width: 44px;
+      justify-content: center;
     }
     .heading .primary {
       white-space: nowrap;
@@ -907,12 +935,6 @@ body {
     .hero {
       padding: 16px;
     }
-    .compact .picker select {
-      max-width: 54%;
-    }
-    .utilities a {
-      padding: 8px;
-    }
     .hero.loan b {
       font-size: 25px;
     }
@@ -948,12 +970,6 @@ body {
     .hero.loan b {
       max-width: 65%;
     }
-    .brand {
-      font-size: 19px;
-    }
-    .top {
-      gap: 0;
-    }
     .choices {
       flex-wrap: wrap;
     }
@@ -975,7 +991,8 @@ body {
     #output .hero {
       grid-row: 1;
     }
-    #output.stale > * {
+    #output.stale .hero,
+    #output.stale .breakdown {
       opacity: 0.5;
     }
     .form {
@@ -989,9 +1006,15 @@ body {
     }
   }
   @media (min-height: 660px) and (max-width: 740px) {
-    #output .hero {
+    #output .result-strip {
+      display: block;
+      grid-row: 1;
       position: sticky;
-      top: 0;
+      /* Cover the scroll container’s top padding and the card’s rounded corners. */
+      top: calc(-1 * var(--main-inset));
+      padding-block: 12px;
+      margin-block: -12px;
+      background: var(--page);
       z-index: 2;
     }
     .form :focus {

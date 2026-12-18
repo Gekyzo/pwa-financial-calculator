@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.1.16 - 2026-12-18
+
 - Indica el tipo impositivo en Interés compuesto o Ahorrar vs. invertir para ver el beneficio neto y cuánto llega a tu cuenta corriente.
 - En el móvil, el selector ahora agrupa las calculadoras por categoría.
 

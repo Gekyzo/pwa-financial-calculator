@@ -10,7 +10,8 @@
 | `src/deposit.js` | The interest, the withholding and the APY of a term deposit | nothing |
 | `src/savings.js` | The growth of savings with a monthly contribution | nothing |
 | `src/interest.js` | Simple interest, solved for any one unknown | nothing |
-| `src/calculators.js` | The fields, the results and the table of each calculator | `loan`, `deposit`, `savings`, `interest` |
+| `src/salary.js` | Spanish payroll deductions and net pay | nothing |
+| `src/calculators.js` | The fields, the results and the table of each calculator | `loan`, `deposit`, `savings`, `interest`, `salary` |
 | `src/inputs.js` | The doc of typed texts, its format, its validation and the results of a calculator | `config`, `calculators`, `number`, `i18n` |
 | `src/version.js` | Version rules and the update offer rule | nothing |
 | `src/whatsnew.js` | The parse of the release notes and the versions that a user has not seen | `version` |
@@ -26,7 +27,7 @@
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `ui/context` |
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
 | `src/ui/nav.js` | The navigation, the change and the slide of a section | `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
-| `src/ui/calculator.js` | The four calculator sections: their fields, results and table by year | `calculators`, `inputs`, `number`, `ui/context`, `ui/controls` |
+| `src/ui/calculator.js` | The five calculator sections: their fields, results and table by year | `calculators`, `inputs`, `number`, `ui/context`, `ui/controls` |
 | `src/ui/settings.js` | Settings, Delete all data (SET-2), and the text of the page in its language | `inputs`, `storage`, `i18n`, `number`, `modules`, `ui/context`, `ui/update`, `ui/onboarding` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
@@ -91,6 +92,7 @@ The doc keys are in [07-calculators.md](07-calculators.md). The device preferenc
 | `tests/deposit.test.js` | The interest and the APY of a term deposit (CALC-5, CALC-6) |
 | `tests/savings.test.js` | The final balance and the year table of savings (CALC-7) |
 | `tests/interest.test.js` | The four unknowns of simple interest (CALC-8) |
+| `tests/salary.test.js` | Payroll and withholding (CALC-19) |
 | `tests/calculators.test.js` | The fields and the results of each calculator (CALC-9) |
 | `tests/inputs.test.js` | The doc of the inputs, the validation of the fields (CALC-10 to CALC-13) |
 | `tests/storage.test.js` | Load, save, the corrupt copy, export, import and the device preferences |

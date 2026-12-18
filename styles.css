@@ -117,6 +117,7 @@
      @part calc-table          The table by year.
      @part calc-reset          The button that puts back the initial values.
      @variant main  On calc-result: the first result, larger, across the grid.
+     @variant comparison  On calc-result, display the amounts for A and B side by side.
      @state data-stale  On calc-results and calc-schedule: a field is not valid, so the results are old.
      @example <section class="calc" style="width: 100%"><form class="calc-form"><div><label class="field"><input class="input field-input" type="text" placeholder="Amount" value="200000"><span class="field-label">Amount (€)</span></label><span class="calc-error"></span></div><div class="calc-choice"><span class="calc-choice-label">Interest paid</span><div class="segmented"><button class="segment" type="button" aria-pressed="true">At maturity</button><button class="segment" type="button" aria-pressed="false">Monthly</button></div></div></form><div class="calc-results"><div class="calc-result main"><span class="calc-result-label">Monthly payment</span><span class="calc-result-value">€969.36</span></div><div class="calc-result"><span class="calc-result-label">Total interest</span><span class="calc-result-value">€90,806.25</span></div><div class="calc-result"><span class="calc-result-label">Total paid</span><span class="calc-result-value">€290,806.25</span></div></div><details class="calc-schedule" open><summary class="calc-schedule-title">Table by year</summary><div class="calc-table-box"><table class="calc-table"><thead><tr><th>Year</th><th>Repaid</th><th>Owed</th></tr></thead><tbody><tr><td>1</td><td>€5,307.29</td><td>€194,692.71</td></tr></tbody></table></div></details><button class="button quiet calc-reset" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#refresh"/></svg><span>Initial values</span></button></section> */
   .calc {
@@ -180,6 +181,27 @@
     border: 1px solid var(--line);
     border-radius: var(--radius-l);
     background: var(--surface);
+  }
+
+  .calc-result:has(+ .comparison):nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .calc-result.comparison {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-2);
+  }
+
+  .comparison > .calc-result-label {
+    grid-column: 1 / -1;
+  }
+
+  .comparison .calc-result-value {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
   }
 
   .calc-result.main {

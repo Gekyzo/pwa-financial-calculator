@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { IDS, CALCULATORS, shownFields } from '#calculators';
 
 test('the calculators, in the order of the navigation', () => {
-  assert.deepEqual(IDS, ['loan', 'deposit', 'savings', 'interest']);
+  assert.deepEqual(IDS, ['loan', 'deposit', 'savings', 'interest', 'salary']);
   assert.deepEqual(Object.keys(CALCULATORS), IDS);
 });
 

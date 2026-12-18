@@ -2,12 +2,13 @@ import { loan } from '#loan';
 import { deposit, COMPOUNDING } from '#deposit';
 import { savings } from '#savings';
 import { simpleInterest, SOLVE } from '#interest';
+import { salary } from '#salary';
 
 // The calculators, in the order of the navigation. A field is a number of a `kind` (money,
 // percent, years, months) between `min` and `max`, whole when `whole`, or a `choice` of
 // `options`, with a paragraph about the chosen option when `explained`. `initial` is its value before the user types one. `compute` takes the values of the
 // fields and gives the results as `{ key, kind, value }` and, for some, a table by year.
-export const IDS = ['loan', 'deposit', 'savings', 'interest'];
+export const IDS = ['loan', 'deposit', 'savings', 'interest', 'salary'];
 
 const MAX_MONEY = 1e9;
 const money = (name, initial, min = 0.01) => ({ name, kind: 'money', min, max: MAX_MONEY, initial });
@@ -104,11 +105,47 @@ export const CALCULATORS = {
       return { results: [result(values.solve, kind, out.value)] };
     },
   },
+  salary: {
+    fields: [
+      choice('salaryMode', ['single', 'compare']),
+      money('gross', 30000, 0),
+      money('secondGross', 35000, 0),
+      choice('payments', ['12', '14'], true),
+    ],
+    hidden: (values) => values.salaryMode === 'compare' ? [] : ['secondGross'],
+    compute: (values) => {
+      const first = salary(values);
+      const second = values.salaryMode === 'compare'
+        ? salary({ gross: values.secondGross, payments: values.payments })
+        : null;
+      const results = [];
+      const add = (key, name, kind = 'money') => {
+        const item = result(key, kind, first[name]);
+        if (second) item.second = second[name];
+        results.push(item);
+      };
+      if (second) {
+        const difference = (name) => Math.round((second[name] - first[name]) * 100) / 100;
+        results.push(result('monthlyChange', 'money', difference('monthly')));
+        results.push(result('annualChange', 'money', difference('annual')));
+        if (values.payments === '14') results.push(result('extraChange', 'money', difference('extra')));
+      }
+      add('monthlyNet', 'monthly');
+      if (values.payments === '14') add('extraNet', 'extra');
+      add('annualNet', 'annual');
+      add('social', 'social');
+      add('irpf', 'withheld');
+      add('irpfRate', 'rate', 'percent');
+      return { results };
+    },
+  },
 };
 
 // The fields of a calculator that the screen asks, for the values of its choice fields.
 export const shownFields = (id, values) => {
   const { fields, hidden } = CALCULATORS[id];
   const skip = hidden ? hidden(values) : [];
-  return fields.filter((field) => !skip.includes(field.name));
+  return fields.filter((field) => !skip.includes(field.name)).map((field) =>
+    field.name === 'gross' && values.salaryMode === 'compare' ? { ...field, label: 'firstGross' } : field,
+  );
 };

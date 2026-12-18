@@ -4,7 +4,8 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- Compare two gross salaries to see the net difference per month, per year and per extra payment.
+- Estimate your take-home pay in Spain from your gross annual salary, with 12 or 14 payments.
 
 ## 0.1.13 - 2026-10-31
 

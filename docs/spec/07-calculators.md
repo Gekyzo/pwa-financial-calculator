@@ -1,6 +1,6 @@
 # Calculators
 
-The domain of the app: four calculators of money. Each one is a section and a module (MOD-1).
+The domain of the app: five calculators of money. Each one is a section and a module (MOD-1).
 The name of the app is Compound in `es` and in `en`.
 
 ## Numbers
@@ -62,6 +62,7 @@ The name of the app is Compound in `es` and in `en`.
   | deposit | amount, rate, months, compounding, withholding | final amount, net interest, gross interest, withheld, APY |
   | savings | initial amount, monthly contribution, rate, years | final balance, contributed, interest; a table by year |
   | interest | solve, principal, rate, years, interest | the unknown that it solves |
+  | salary | gross annual pay, payments | ordinary monthly net, each extra if applicable, annual net, contributions, withholding and rate |
 
 - **CALC-10** `validate` checks the fields that the screen asks. A field that is blank is
   `error.required`, one that is not a number is `error.notNumber`, one out of its range is
@@ -94,8 +95,26 @@ The name of the app is Compound in `es` and in `en`.
   table stay in sight, dimmed, until the fields are valid again. Values with no result
   (CALC-8) show the message in place of the results.
 - **CALC-16** A keystroke keeps the form, so the field keeps its focus. The form is built again
-  only when the language, the unknown of simple interest or a reset changes its fields.
+  only when the language, a choice or a reset changes its fields.
 - **CALC-17** A choice is a segmented control. Its knob is one option wide and sits under the
   chosen option, whatever the number of options: the four of the unknown of simple interest too.
 - **CALC-18** Under the choice of the unknown of simple interest, a paragraph says what the chosen
   option calculates, which fields to enter and what the result is for. It changes with the choice.
+
+## Spanish net salary
+
+- **CALC-19** Estimate 2026 payroll for a single employee under 65 without dependants or
+  special deductions, employed permanently all year in common tax territory. Show the
+  assumptions below the payment choice. Assume gross equals the contribution base before
+  the cap, ignoring occupational minimums. Apply the 6.5% employee share up to €5,101.20
+  per month and solidarity above it under [Order PJC/297/2026](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-7296).
+  Apply the [AEAT withholding algorithm](https://sede.agenciatributaria.gob.es/static_files/Sede/Programas_ayuda/Retenciones/2026/Algoritmo%20Retenciones-2026_10sept.pdf)
+  for situation 3, including the work reduction, €2,000 expenses, €5,550 minimum and
+  withholding limit. Truncate the percentage to two decimals. Split gross and withholding
+  equally over 12 or 14 payments and contributions over the 12 ordinary payments.
+
+- **CALC-20** Salary starts in single mode. Comparison keeps the original gross as A and
+  asks for B. Calculate both with the same payment count and assumptions. Show B minus A
+  for monthly and annual net pay and, with 14 payments, each extra payment. Compare the
+  rounded amounts shown. Display both sets of net amounts, contributions, withholding
+  and rates side by side. Single mode ignores the stored B input until comparison resumes.

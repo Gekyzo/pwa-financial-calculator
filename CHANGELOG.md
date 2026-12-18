@@ -4,7 +4,8 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- Compare two gross salaries using the same payment schedule and show signed net differences.
+- Add offline Spanish payroll estimates with 2026 withholding and employee contribution rules.
 
 ## 0.1.13 - 2026-10-31
 

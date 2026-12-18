@@ -146,3 +146,32 @@ test('normalize keeps a known format and drops another', () => {
 test('normalize of an empty doc is an empty doc', () => {
   assert.deepEqual(normalizeInputs(emptyInputs()), emptyInputs());
 });
+
+test('salary comparison validates B only when enabled', () => {
+  const texts = { gross: '30.000', secondGross: '', payments: '12' };
+  const single = calculate('salary', texts, 'es-ES');
+  assert.equal(single.results[0].value, 1927);
+  assert.equal(single.results[0].second, undefined);
+  const comparison = calculate('salary', { ...texts, salaryMode: 'compare' }, 'es-ES');
+  assert.equal(comparison.errors.secondGross.key, 'error.required');
+});
+
+test('salary comparison subtracts A from B and shows both payrolls', () => {
+  const compare = (secondGross, payments) => {
+    const texts = { salaryMode: 'compare', gross: '30.000', secondGross, payments };
+    const { results } = calculate('salary', texts, 'es-ES');
+    return Object.fromEntries(results.map((item) => [item.key, item]));
+  };
+  const lower = compare('18.000', '14');
+  assert.equal(lower.monthlyNet.value, 1628.50);
+  assert.equal(lower.monthlyNet.second, 1123.03);
+  assert.equal(lower.monthlyChange.value, -505.47);
+  assert.equal(lower.annualChange.value, -7206.60);
+  assert.equal(lower.extraChange.value, -570.47);
+  assert.equal(lower.irpfRate.second, 5.07);
+  const equal = compare('30.000', '12');
+  assert.equal(equal.monthlyChange.value, 0);
+  assert.equal(equal.extraChange, undefined);
+  assert.equal(equal.extraNet, undefined);
+  assert.ok(compare('35.000', '12').annualChange.value > 0);
+});

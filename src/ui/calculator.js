@@ -17,7 +17,7 @@ const show = (kind, value) => {
 };
 
 const numberField = (id, field, text) => {
-  const label = t(`field.${field.name}`);
+  const label = t(`field.${field.label ?? field.name}`);
   const input = el('input', {
     className: 'input field-input',
     type: 'text',
@@ -89,11 +89,23 @@ const buildForm = (id, section, texts, fields) => {
   );
 };
 
-const resultCard = ({ key, kind, value }, index) =>
-  el('div', { className: index === 0 ? 'calc-result main' : 'calc-result' }, [
+const resultCard = ({ key, kind, value, second }, index) => {
+  if (second !== undefined) {
+    const amount = (label, number) => el('span', { className: 'calc-result-value' }, [
+      el('span', { className: 'calc-result-label', textContent: label }),
+      show(kind, number),
+    ]);
+    return el('div', { className: 'calc-result comparison' }, [
+      el('span', { className: 'calc-result-label', textContent: t(`result.${key}`) }),
+      amount('A', value),
+      amount('B', second),
+    ]);
+  }
+  return el('div', { className: index === 0 ? 'calc-result main' : 'calc-result' }, [
     el('span', { className: 'calc-result-label', textContent: t(`result.${key}`) }),
     el('span', { className: 'calc-result-value', textContent: show(kind, value) }),
   ]);
+};
 
 const scheduleTable = (id, { columns, rows }) => {
   const head = el('tr', {}, columns.map(({ key }) => el('th', { scope: 'col', textContent: t(`column.${id}.${key}`) })));

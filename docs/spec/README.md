@@ -16,7 +16,7 @@ The names of the screen are the English ones; `src/locales/es.js` is the source 
 | [04-design-system.md](04-design-system.md) | The copy of the design system, the parts of the app and the catalogue |
 | [05-layout.md](05-layout.md) | Navigation, sections, modules and the walkthrough |
 | [06-i18n.md](06-i18n.md) | The languages and the rules of the text |
-| [07-calculators.md](07-calculators.md) | The calculators: loan, deposit, savings and simple interest |
+| [07-calculators.md](07-calculators.md) | The calculators: loan, deposit, savings, simple interest and Spanish net salary |
 
 ## Rule identifiers
 

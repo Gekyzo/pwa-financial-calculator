@@ -4,7 +4,8 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- Compara dos sueldos brutos para ver la diferencia neta al mes, al año y en cada paga extra.
+- Calcula tu sueldo neto en España a partir del bruto anual y consulta cuánto cobrarías en 12 o 14 pagas.
 
 ## 0.1.13 - 2026-10-31
 

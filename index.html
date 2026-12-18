@@ -30,6 +30,7 @@
       <section id="deposit" class="calc" hidden></section>
       <section id="savings" class="calc" hidden></section>
       <section id="interest" class="calc" hidden></section>
+      <section id="salary" class="calc" hidden></section>
 
       <section id="settings" class="settings" hidden>
         <h2 class="list-group-head" data-i18n="settings.backup"></h2>
@@ -71,6 +72,7 @@
           <label class="switch"><span data-i18n="nav.deposit"></span><input class="switch-input" type="checkbox" role="switch" data-module="deposit"></label>
           <label class="switch"><span data-i18n="nav.savings"></span><input class="switch-input" type="checkbox" role="switch" data-module="savings"></label>
           <label class="switch"><span data-i18n="nav.interest"></span><input class="switch-input" type="checkbox" role="switch" data-module="interest"></label>
+          <label class="switch"><span data-i18n="nav.salary"></span><input class="switch-input" type="checkbox" role="switch" data-module="salary"></label>
         </div>
         <div id="install-group" hidden>
           <h2 class="list-group-head" data-i18n="settings.app"></h2>
@@ -106,6 +108,10 @@
       <button class="nav-item" type="button" data-view="interest">
         <svg class="icon" aria-hidden="true"><use href="icons.svg#interest"/></svg>
         <span data-i18n="nav.interest"></span>
+      </button>
+      <button class="nav-item" type="button" data-view="salary">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#salary"/></svg>
+        <span data-i18n="nav.salary"></span>
       </button>
       <button class="nav-item" type="button" data-view="settings">
         <svg class="icon" aria-hidden="true"><use href="icons.svg#settings"/></svg>
@@ -161,6 +167,7 @@
           "#inputs": "./src/inputs.js",
           "#calculators": "./src/calculators.js",
           "#interest": "./src/interest.js",
+          "#salary": "./src/salary.js",
           "#savings": "./src/savings.js",
           "#deposit": "./src/deposit.js",
           "#loan": "./src/loan.js",

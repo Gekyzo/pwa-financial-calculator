@@ -14,6 +14,7 @@ const SHELL = [
   './src/inputs.js',
   './src/calculators.js',
   './src/interest.js',
+  './src/salary.js',
   './src/savings.js',
   './src/deposit.js',
   './src/loan.js',

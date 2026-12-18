@@ -10,24 +10,48 @@ export const MAX_TEXT = 40;
 
 export const emptyInputs = () => ({ version: 1, inputs: {} });
 
-const fieldOf = (id, name) => CALCULATORS[id]?.fields.find((field) => field.name === name) ?? null;
+const units = ['months', 'years'];
+const termOf = (id) => CALCULATORS[id]?.fields.find((field) => units.includes(field.kind));
+const fieldOf = (id, name) => name === 'termUnit' && termOf(id)
+  ? { kind: 'choice', options: units, initial: termOf(id).kind }
+  : CALCULATORS[id]?.fields.find((field) => field.name === name) ?? null;
 
 // The text of each field of a calculator: the stored one, else its initial value in the format
 // `locale`.
 export const textsOf = (state, id, locale) =>
-  Object.fromEntries(
-    CALCULATORS[id].fields.map((field) => {
+  ({
+    ...(units.includes(state.inputs[id]?.termUnit) && termOf(id) ? { termUnit: state.inputs[id].termUnit } : {}),
+    ...Object.fromEntries(CALCULATORS[id].fields.map((field) => {
       const stored = state.inputs[id]?.[field.name];
       if (stored !== undefined) return [field.name, stored];
       return [field.name, field.kind === 'choice' ? field.initial : formatInput(field.initial, locale)];
-    }),
-  );
+    })),
+  });
 
 export const setInput = (state, id, name, text) => {
   if (!fieldOf(id, name)) return { state, error: { key: 'error.fieldMissing' } };
   const clean = String(text ?? '').slice(0, MAX_TEXT);
   const own = { ...state.inputs[id], [name]: clean };
   return { state: { ...state, inputs: { ...state.inputs, [id]: own } } };
+};
+
+export const termOptions = (field, texts) => {
+  if (!units.includes(field.kind)) return null;
+  const unit = units.includes(texts.termUnit) ? texts.termUnit : field.kind;
+  const scale = unit === field.kind ? 1 : unit === 'months' ? 12 : 1 / 12;
+  return { unit, max: field.max * scale, min: field.whole ? 1 : field.min * scale };
+};
+
+export const switchTermUnit = (state, id, unit, locale) => {
+  const field = termOf(id);
+  if (!field || !units.includes(unit)) return state;
+  const texts = textsOf(state, id, locale);
+  if (termOptions(field, texts).unit === unit) return state;
+  const next = setInput(state, id, 'termUnit', unit).state;
+  const { value, error } = parseNumber(texts[field.name], locale);
+  if (error) return next;
+  const converted = unit === 'months' ? asMonths(value) : value / 12;
+  return setInput(next, id, field.name, formatInput(converted, locale)).state;
 };
 
 // Back to the initial values of one calculator.
@@ -48,6 +72,24 @@ const checkField = (field, text, locale) => {
   return { value };
 };
 
+// formatInput rounds years to six places. Recover whole months after that round trip.
+function asMonths(years) {
+  const months = years * 12;
+  const nearest = Math.round(months);
+  return Math.round(nearest / 12 * 1e6) / 1e6 === years ? nearest : months;
+}
+
+function checkTerm(field, term, text, locale) {
+  const years = term.unit === 'years';
+  const bounds = { ...field, ...term, whole: field.whole && !years };
+  if (field.whole && years) bounds.min = 0.083333;
+  const { value, error } = checkField(bounds, text, locale);
+  if (error || (!field.whole && years)) return error ? { error } : { value };
+  const months = years ? asMonths(value) : value;
+  if (field.whole && !Number.isInteger(months)) return { error: { key: 'error.wholeMonths' } };
+  return { value: field.kind === 'months' ? months : months / 12 };
+}
+
 // The value of each choice field: the typed option, or the first one. They decide which fields
 // are asked.
 export const choicesOf = (id, texts) =>
@@ -63,7 +105,10 @@ export const validate = (id, texts, locale) => {
   const errors = {};
   for (const field of shownFields(id, choices)) {
     if (field.kind === 'choice') continue;
-    const { value, error } = checkField(field, texts[field.name], locale);
+    const term = termOptions(field, texts);
+    const { value, error } = term
+      ? checkTerm(field, term, texts[field.name], locale)
+      : checkField(field, texts[field.name], locale);
     if (error) errors[field.name] = error;
     else values[field.name] = value;
   }

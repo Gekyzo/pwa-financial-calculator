@@ -1,5 +1,5 @@
 import { IDS, CALCULATORS, shownFields } from '#calculators';
-import { textsOf, choicesOf, validate, setInput, resetInputs } from '#inputs';
+import { termOptions, switchTermUnit, textsOf, choicesOf, validate, setInput, resetInputs } from '#inputs';
 import { formatInput, parseNumber } from '#number';
 import { state, t, format as locale, ui, commit, showToast, apply, render } from '#ui/context';
 import { glyph as icon, btn, display, html, nameOf, titleOf, moneyText } from '#ui/controls';
@@ -17,19 +17,23 @@ function fieldView(f, texts, choices) {
   if (name === 'amount' && id === 'loan') label = t('workspace.loanAmount');
   if (name === 'rate') label = t('workspace.annualInterestRate');
   if (name === 'years' && id === 'loan') label = t('workspace.loanTerm');
-  const unit = { years: t('workspace.years'), months: t('workspace.months'), money: '€', percent: '%' }[kind];
-  const range = {
+  const term = termOptions(f, texts);
+  const unit = term ? t('workspace.' + term.unit) : { money: '€', percent: '%' }[kind];
+  const suffix = term
+    ? `<select id="unit-${name}" data-term-unit aria-label="${t('workspace.termUnit')}">${['months', 'years']
+        .map((key) => `<option value="${key}" ${key === term.unit ? 'selected' : ''}>${t('workspace.' + key)}</option>`)
+        .join('')}</select>`
+    : `<span id="unit-${name}">${unit}</span>`;
+  const range = term ? [term.min, term.max, 1] : {
     amount: [1000, 500000, 1000],
     rate: [0, 10, 0.1],
     savingRate: [0, 10, 0.1],
     investingRate: [0, 15, 0.1],
-    years: [1, f.max, 1],
     initial: [0, 50000, 500],
     monthly: [0, 2000, 10],
-    months: [1, 120, 1],
   }[name];
   return `<div class="amount-field"><label for="value-${name}">${label}</label>
-    <div class="box"><input id="value-${name}" data-number="${name}" inputmode="decimal" maxlength="40" aria-describedby="err-${name} unit-${name}" value="${html(texts[name])}"><span id="unit-${name}">${unit}</span></div>
+    <div class="box"><input id="value-${name}" data-number="${name}" inputmode="decimal" maxlength="40" aria-describedby="err-${name} unit-${name}" value="${html(texts[name])}">${suffix}</div>
     <small role="alert" id="err-${name}"></small>
     ${range && id !== 'interest' ? `<input type="range" aria-label="${label} (${unit})" data-range="${name}" min="${range[0]}" max="${range[1]}" step="${range[2]}">` : ''}</div>`;
 }
@@ -222,6 +226,11 @@ export function renderCalculators() {
 }
 
 export function bind() {
+  document.addEventListener('change', ({ target }) => {
+    if (!target.matches('[data-term-unit]')) return;
+    if (!commit(switchTermUnit(state, id, target.value, locale))) showToast(t('error.notSaved'));
+    $('[data-term-unit]')?.focus();
+  });
   document.addEventListener('input', ({ target: el }) => {
     if (el.dataset.number || el.dataset.range) {
       const field = el.dataset.range || el.dataset.number;

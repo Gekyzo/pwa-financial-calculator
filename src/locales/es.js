@@ -18,6 +18,7 @@ export default {
   'workspace.loanAmount': 'Importe del préstamo',
   'workspace.annualInterestRate': 'Tipo de interés anual',
   'workspace.loanTerm': 'Plazo del préstamo',
+  'workspace.termUnit': 'Unidad del plazo',
   'workspace.years': 'años',
   'workspace.months': 'meses',
   'workspace.loanDetails': 'Datos del préstamo',
@@ -211,6 +212,7 @@ export default {
   'error.badGrouping': 'Usa «{decimal}» para los decimales y «{group}» para los miles.',
   'error.zeroDivisor': 'No tiene solución: un valor es 0.',
   'error.outOfRange': 'Entre {min} y {max}.',
+  'error.wholeMonths': 'El plazo debe equivaler a un número entero de meses.',
   'error.notWhole': 'Sin decimales.',
   'error.fieldMissing': 'Ese campo no existe.',
 };

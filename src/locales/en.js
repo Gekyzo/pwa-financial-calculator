@@ -18,6 +18,7 @@ export default {
   'workspace.loanAmount': 'Loan amount',
   'workspace.annualInterestRate': 'Annual interest rate',
   'workspace.loanTerm': 'Loan term',
+  'workspace.termUnit': 'Term unit',
   'workspace.years': 'years',
   'workspace.months': 'months',
   'workspace.loanDetails': 'Loan details',
@@ -211,6 +212,7 @@ export default {
   'error.badGrouping': 'Use “{decimal}” for decimals and “{group}” for thousands.',
   'error.zeroDivisor': 'No solution: a value is 0.',
   'error.outOfRange': 'Between {min} and {max}.',
+  'error.wholeMonths': 'Enter a term equivalent to a whole number of months.',
   'error.notWhole': 'No decimals.',
   'error.fieldMissing': 'That field does not exist.',
 };

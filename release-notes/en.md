@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- Choose months or years for any term. Switching units converts the value automatically.
 - Track your deposit and accrued interest after withholding in a monthly chart and table.
 - Compare savings and investment gains above your contributions on the same scale. The loan chart separates principal repaid from interest paid and tracks the remaining debt.
 - The Compound interest chart shows earned interest stacked above your contributions.

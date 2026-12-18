@@ -361,12 +361,21 @@ body {
     font-size: 15px;
   }
   .box input[data-number] {
+    min-width: 0;
     border: 0;
     outline: 0;
     padding: 12px 0;
     color: var(--ink);
     font-weight: 560;
     font-size: 17px;
+  }
+  .box select[data-term-unit] {
+    width: auto;
+    flex: none;
+    border: 0;
+    padding: 10px 0;
+    color: inherit;
+    cursor: pointer;
   }
   .box:has([aria-invalid='true']) {
     border-color: var(--danger);

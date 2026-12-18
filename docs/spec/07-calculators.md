@@ -55,9 +55,16 @@ The name of the app is Compound in `es` and in `en`.
 ## Fields
 
 - **CALC-9** `CALCULATORS` describes each calculator: its fields, and the results and the table of
-  its values. A field is a number of a kind (money, percent, years, months) inside a range, whole
-  for the years of a loan and of savings and for the months of a deposit, or a choice. A choice of
+  its values. A field is a number of a kind (money, percent, years, months) inside a range,
+  or a choice. A choice of
   simple interest picks the unknown, and the screen does not ask that field.
+
+  Every term input has a Months/Years dropdown. Default to the unit listed below and
+  preserve the duration when switching. Save the selected unit as optional `termUnit`
+  alongside the input text. Reset restores the default. Convert to the listed unit before
+  computing. Monthly schedules accept one or more whole months, including fractional years
+  equivalent to whole months, with unchanged maximum durations. Simple interest accepts
+  fractional terms in either unit and still reports solved time in years.
 
   | Calculator | Fields | Results |
   |---|---|---|
@@ -136,4 +143,4 @@ The name of the app is Compound in `es` and in `en`.
 
 ## Saving versus investing
 
-- **CALC-27** Start both balances at zero and apply CALC-7 separately to the same month-end contribution (default €100, zero allowed). Use nominal annual rates from 0 to 100% (defaults 0% saved and 5% invested) over 1–60 whole years (default 10). Show investment minus savings, including negative differences. Plot savings and investments separately on the same scale, stacking each cumulative return above the common contributions, and show both balances and the difference for each year in the table. Explain that rates are assumptions and exclude fees and taxes.
+- **CALC-27** Start both balances at zero and apply CALC-7 separately to the same month-end contribution (default €100, zero allowed). Use nominal annual rates from 0 to 100% (defaults 0% saved and 5% invested) over 1–720 whole months (default 10). Show investment minus savings, including negative differences. Plot savings and investments separately on the same scale, stacking each cumulative return above the common contributions, and show both balances and the difference for each year in the table. Explain that rates are assumptions and exclude fees and taxes.

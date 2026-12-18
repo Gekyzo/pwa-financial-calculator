@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { APP_SLUG } from '#config';
-import { INPUTS_KEY, MAX_TEXT, emptyInputs, textsOf, setInput, resetInputs, choicesOf, validate, calculate, alignInputs, normalizeInputs } from '#inputs';
+import { switchTermUnit, INPUTS_KEY, MAX_TEXT, emptyInputs, textsOf, setInput, resetInputs, choicesOf, validate, calculate, alignInputs, normalizeInputs } from '#inputs';
 
 test('the key of the inputs has the slug', () => {
   assert.equal(INPUTS_KEY, `${APP_SLUG}.inputs`);
@@ -53,11 +53,11 @@ test('validate gives the values of valid texts', () => {
 });
 
 test('validate gives an error for each field that is not valid', () => {
-  assert.deepEqual(validate('loan', { amount: '', rate: 'x', years: '25,5' }, 'es-ES'), {
+  assert.deepEqual(validate('loan', { amount: '', rate: 'x', years: '25,1' }, 'es-ES'), {
     errors: {
       amount: { key: 'error.required' },
       rate: { key: 'error.notNumber' },
-      years: { key: 'error.notWhole' },
+      years: { key: 'error.wholeMonths' },
     },
   });
 });
@@ -65,7 +65,7 @@ test('validate gives an error for each field that is not valid', () => {
 test('a value out of its range is an error with the range', () => {
   assert.deepEqual(validate('loan', { amount: '0', rate: '3', years: '51' }, 'es-ES').errors, {
     amount: { key: 'error.outOfRange', params: { min: 0.01, max: 1e9 } },
-    years: { key: 'error.outOfRange', params: { min: 1, max: 50 } },
+    years: { key: 'error.outOfRange', params: { min: 0.083333, max: 50 } },
   });
   assert.deepEqual(validate('loan', { amount: '1000', rate: '-1', years: '5' }, 'es-ES').errors, {
     rate: { key: 'error.outOfRange', params: { min: 0, max: 100 } },
@@ -174,4 +174,36 @@ test('salary comparison subtracts A from B and shows both payrolls', () => {
   assert.equal(equal.extraChange, undefined);
   assert.equal(equal.extraNet, undefined);
   assert.ok(compare('35.000', '12').annualChange.value > 0);
+});
+
+test('switching term units preserves each calculation and survives storage', () => {
+  for (const id of ['loan', 'deposit', 'savings', 'invest', 'interest']) {
+    const unit = id === 'deposit' ? 'years' : 'months';
+    const original = textsOf(emptyInputs(), id, 'es-ES');
+    const changed = switchTermUnit(emptyInputs(), id, unit, 'es-ES');
+    const texts = textsOf(normalizeInputs(changed), id, 'es-ES');
+    assert.equal(texts.termUnit, unit);
+    assert.deepEqual(calculate(id, texts, 'es-ES'), calculate(id, original, 'es-ES'));
+    assert.deepEqual(textsOf(resetInputs(changed, id).state, id, 'es-ES'), original);
+  }
+});
+
+test('one month survives repeating decimal years and locale changes', () => {
+  const state = setInput(emptyInputs(), 'deposit', 'months', '1').state;
+  const years = switchTermUnit(alignInputs(state, 'es-ES'), 'deposit', 'years', 'es-ES');
+  assert.equal(years.inputs.deposit.months, '0,083333');
+  const converted = alignInputs(years, 'en-GB');
+  assert.equal(validate('deposit', textsOf(converted, 'deposit', 'en-GB'), 'en-GB').values.months, 1);
+  assert.equal(switchTermUnit(converted, 'deposit', 'months', 'en-GB').inputs.deposit.months, '1');
+});
+
+test('month terms allow partial final years and enforce the original maximum', () => {
+  const loan = { amount: '1800', rate: '0', years: '18', termUnit: 'months' };
+  const out = calculate('loan', loan, 'en-GB');
+  assert.equal(out.results[0].value, 100);
+  assert.equal(out.table.rows.length, 2);
+  assert.equal(out.table.rows[1].balance, 0);
+  for (const years of ['0', '1.5', '601']) {
+    assert.ok(validate('loan', { ...loan, years }, 'en-GB').errors.years);
+  }
 });

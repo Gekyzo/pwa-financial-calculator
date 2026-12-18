@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.1.15 - 2026-12-18
+
 - Cada calculadora tiene su propia ilustración junto al resultado principal.
 - En el móvil, el resultado fijo ahora ocupa todo el ancho de la pantalla.
 - Al desplazarte en el móvil, los campos del formulario ya no se ven detrás del resultado fijo.

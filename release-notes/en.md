@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.1.15 - 2026-12-18
+
 - Each calculator now has its own illustration beside the main result.
 - On phones, the pinned result now spans the full width of the screen.
 - Form fields no longer show through the pinned result as you scroll on mobile.

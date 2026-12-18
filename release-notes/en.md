@@ -4,6 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- Enter a tax rate in Compound interest or Save vs invest to see the profit you keep and how much reaches your checking account.
 - On phones, the calculator picker now groups calculators by category.
 
 ## 0.1.15 - 2026-12-18

@@ -70,8 +70,8 @@ The name of the app is Compound in `es` and in `en`.
   |---|---|---|
   | loan | amount, rate, years | payment, total interest, total paid; a table by year |
   | deposit | amount, rate, months, compounding, withholding | final amount, net interest, gross interest, withheld, APY |
-  | savings | initial amount, monthly contribution, rate, years | final balance, contributed, interest; a table by year |
-  | invest | monthly contribution, savings rate, investment return, years | difference, savings balance, investment balance, contributed and a yearly comparison |
+  | savings | initial amount, monthly contribution, rate, years, tax on gains | net payout, contributed, gross gain, tax and net gain; a table by year |
+  | invest | monthly contribution, savings rate, investment return, years, tax on gains | after-tax difference, withdrawal breakdowns, contributed and a yearly comparison |
   | interest | solve, principal, rate, years, interest | the unknown that it solves |
   | salary | gross annual pay, payments | ordinary monthly net, each extra if applicable, annual net, contributions, withholding and rate |
 
@@ -143,4 +143,6 @@ The name of the app is Compound in `es` and in `en`.
 
 ## Saving versus investing
 
-- **CALC-27** Start both balances at zero and apply CALC-7 separately to the same month-end contribution (default €100, zero allowed). Use nominal annual rates from 0 to 100% (defaults 0% saved and 5% invested) over 1–720 whole months (default 10). Show investment minus savings, including negative differences. Plot savings and investments separately on the same scale, stacking each cumulative return above the common contributions, and show both balances and the difference for each year in the table. Explain that rates are assumptions and exclude fees and taxes.
+- **CALC-27** Start both balances at zero and apply CALC-7 separately to the same month-end contribution (default €100, zero allowed). Use nominal annual rates from 0 to 100% (defaults 0% saved and 5% invested) over 1–720 whole months (default 10). Show investment minus savings, including negative differences. Plot savings and investments separately on the same scale, stacking each cumulative return above the common contributions, and show both balances and the difference for each year in the table. Explain that rates are assumptions and exclude fees.
+
+- **CALC-28** Both investing calculators estimate a full withdrawal at term. Apply one editable rate (0–100%, default 19% including older scenarios) to positive gains only. Round gross gains then tax to cents. Show gross gains, estimated tax, net profit and the transfer including contributions. Compare the two net profits in CALC-27. Keep charts and annual schedules before tax.

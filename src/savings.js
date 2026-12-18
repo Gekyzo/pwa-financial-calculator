@@ -20,6 +20,14 @@ export const savings = ({ initial, monthly, rate, years }) => {
   return { final: balance, contributed, interest: balance - contributed, years: byYear };
 };
 
+// Full withdrawal after compounding. Round the gain and tax to cents at settlement.
+export const withdrawal = (balance, contributed, gainTax = 0) => {
+  const grossGain = Math.round((balance - contributed) * 100);
+  const tax = Math.round(Math.max(0, grossGain) * gainTax / 100);
+  const netGain = (grossGain - tax) / 100;
+  return { grossGain: grossGain / 100, gainTaxDue: tax / 100, netGain, payout: contributed + netGain };
+};
+
 // Compare equal month-end contributions from a zero opening balance.
 export const compareSavings = ({ monthly, savingRate, investingRate, years }) => {
   const project = (rate) => savings({ initial: 0, monthly, rate, years });

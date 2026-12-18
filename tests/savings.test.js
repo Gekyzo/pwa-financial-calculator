@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareSavings, savings } from '#savings';
+import { compareSavings, savings, withdrawal } from '#savings';
 
 const near = (actual, expected, digits = 2) => assert.equal(Number(actual.toFixed(digits)), expected);
 
@@ -68,4 +68,13 @@ test('both comparison balances stack their own gains on the same contributions',
       near(row.investmentGain - row.cashInterest, Number(row.difference.toFixed(2)));
     }
   }
+});
+
+test('withdrawal taxes only positive gains and settles to cents', () => {
+  assert.deepEqual(withdrawal(1123.456, 1000, 19), {
+    grossGain: 123.46, gainTaxDue: 23.46, netGain: 100, payout: 1100,
+  });
+  assert.equal(withdrawal(900, 1000, 19).payout, 900);
+  assert.equal(withdrawal(1200, 1000, 100).payout, 1000);
+  assert.equal(withdrawal(1200, 1000, 0).payout, 1200);
 });

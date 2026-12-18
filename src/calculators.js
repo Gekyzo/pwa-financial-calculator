@@ -1,6 +1,6 @@
 import { loan } from '#loan';
 import { deposit, depositSchedule, COMPOUNDING } from '#deposit';
-import { compareSavings, savings } from '#savings';
+import { withdrawal, compareSavings, savings } from '#savings';
 import { simpleInterest, SOLVE } from '#interest';
 import { salary } from '#salary';
 
@@ -79,14 +79,18 @@ export const CALCULATORS = {
       money('monthly', 100, 0),
       percent('rate', 5),
       { name: 'years', kind: 'years', min: 1, max: 60, whole: true, initial: 10 },
+      percent('gainTax', 19),
     ],
     compute: (values) => {
       const out = savings(values);
+      const net = withdrawal(out.final, out.contributed, values.gainTax);
       return {
         results: [
-          result('final', 'money', out.final),
+          result('payout', 'money', net.payout),
           result('contributed', 'money', out.contributed),
-          result('interest', 'money', out.interest),
+          result('grossGain', 'money', net.grossGain),
+          result('gainTaxDue', 'money', net.gainTaxDue),
+          result('netGain', 'money', net.netGain),
         ],
         table: {
           columns: [
@@ -107,12 +111,21 @@ export const CALCULATORS = {
       percent('savingRate', 0),
       percent('investingRate', 5),
       { name: 'years', kind: 'years', min: 1, max: 60, whole: true, initial: 10 },
+      percent('gainTax', 19),
     ],
     compute: (values) => {
       const rows = compareSavings(values);
       const final = rows.at(-1);
+      const cash = withdrawal(final.cash, final.contributed, values.gainTax);
+      const invested = withdrawal(final.invested, final.contributed, values.gainTax);
       return {
-        results: ['difference', 'cash', 'invested', 'contributed'].map((key) => result(key, 'money', final[key])),
+        results: [
+          result('netDifference', 'money', invested.netGain - cash.netGain),
+          result('contributed', 'money', final.contributed),
+          ...['grossGain', 'gainTaxDue', 'netGain', 'payout'].map((key) => ({
+            ...result(key, 'money', cash[key]), second: invested[key],
+          })),
+        ],
         table: {
           columns: [
             { key: 'year', kind: 'count' },

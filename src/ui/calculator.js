@@ -63,8 +63,9 @@ function resultsView(out, values) {
     breakdown = `<h2>${isLoan ? t('workspace.paymentBreakdown') : t('workspace.savingsBreakdown')}</h2>
       <div class="bar" style="--ratio:${ratio}%;${!a && !b ? 'background:var(--line)' : ''}"></div>
       ${line(isLoan ? t('workspace.principal') : t('result.contributed'), a, 'first')}
-      ${line(t(isLoan ? 'result.totalInterest' : 'result.interest'), b, 'second')}
-      ${line(isLoan ? t('result.totalPaid') : t('workspace.finalBalance'), isLoan ? rest[1].value : main.value, 'total')}`;
+      ${line(t(isLoan ? 'result.totalInterest' : 'result.grossGain'), b, 'second')}
+      ${isLoan ? line(t('result.totalPaid'), rest[1].value, 'total') :
+        line(t('result.gainTaxDue'), rest[2].value, '') + line(t('result.netGain'), rest[3].value, 'total')}`;
   } else if (rest.length) {
     breakdown =
       `<h2>${t('workspace.breakdown')}</h2>` +
@@ -75,7 +76,7 @@ function resultsView(out, values) {
         )
         .join('');
     if (rest.some((x) => x.second !== undefined))
-      breakdown += `<div class="scroll"><table><thead><tr><th>${nameOf(id)}</th><th>A</th><th>B</th></tr></thead><tbody>${rest
+      breakdown += `<div class="scroll"><table><thead><tr><th>${nameOf(id)}</th><th>${id === 'invest' ? t('column.invest.cash') : 'A'}</th><th>${id === 'invest' ? t('column.invest.invested') : 'B'}</th></tr></thead><tbody>${rest
         .filter((x) => x.second !== undefined)
         .map(
           (x) =>
@@ -89,6 +90,7 @@ function resultsView(out, values) {
       '</h2><p>' +
       t('workspace.interestPrincipalAnnualRateYears') +
       '</p>';
+  if (id === 'savings' || id === 'invest') breakdown += `<p class="assumptions">${t('workspace.withdrawal')}</p>`;
   if (id === 'invest') breakdown += `<p class="assumptions">${t('workspace.investAssumptions')}</p>`;
   return `<div class="result-strip"><section class="hero ${id}"><h2>${t('result.' + main.key)}</h2><b>${display(main)}</b></section></div><section class="panel breakdown">${breakdown}</section>`;
 }

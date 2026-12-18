@@ -4,6 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+- Estimate full withdrawal proceeds and compare gains after tax in both investing calculators.
 - Render localized optgroups for enabled calculators in the mobile picker.
 
 ## 0.1.15 - 2026-12-18

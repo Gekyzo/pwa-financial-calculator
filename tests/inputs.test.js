@@ -207,3 +207,20 @@ test('month terms allow partial final years and enforce the original maximum', (
     assert.ok(validate('loan', { ...loan, years }, 'en-GB').errors.years);
   }
 });
+
+test('older compound scenarios use the default gain tax and allow overrides', () => {
+  const fields = { initial: '1000', monthly: '0', rate: '12', years: '1', termUnit: 'months' };
+  const run = (extra) => calculate('savings', { ...fields, ...extra }, 'en');
+  assert.equal(run().results[0].value, 1008.1);
+  assert.equal(run({ gainTax: '0' }).results[0].value, 1010);
+  assert.ok(run({ gainTax: '101' }).errors.gainTax);
+});
+
+test('compare net gains without reducing gross investment growth', () => {
+  const fields = { monthly: '100', savingRate: '12', investingRate: '0', years: '2', termUnit: 'months', gainTax: '20' };
+  const out = calculate('invest', fields, 'en');
+  assert.equal(out.results[0].value, -0.8);
+  assert.equal(out.results.at(-1).value, 200.8);
+  assert.equal(out.results.at(-1).second, 200);
+  assert.equal(out.table.rows[0].difference, -1);
+});

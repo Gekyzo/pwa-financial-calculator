@@ -108,7 +108,8 @@ export const validate = (id, texts, locale) => {
     const term = termOptions(field, texts);
     const { value, error } = term
       ? checkTerm(field, term, texts[field.name], locale)
-      : checkField(field, texts[field.name], locale);
+      // Scenarios saved before withdrawal estimates lack this field.
+      : checkField(field, texts[field.name] ?? (field.name === 'gainTax' ? String(field.initial) : undefined), locale);
     if (error) errors[field.name] = error;
     else values[field.name] = value;
   }

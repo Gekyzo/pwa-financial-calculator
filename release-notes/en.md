@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.1.17 - 2026-12-18
+
 - The result illustration keeps its size when the keyboard opens on mobile.
 
 ## 0.1.16 - 2026-12-18

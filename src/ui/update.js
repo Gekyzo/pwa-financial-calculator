@@ -4,6 +4,7 @@ import { REFRESH_MS, CHECK_MS, $, ui, t, format, showToast } from '#ui/context';
 const VERSION_KEYS = { current: 'version.current', unknown: 'version.unknown' };
 
 export const renderVersion = () => {
+  if (window.CompoundAndroid) $('version-status').style.display = 'none';
   const { running, latest, checking } = ui.version;
   const status = versionStatus(running, latest);
   // Day, month and year in numbers, in the chosen format (I18N-9).

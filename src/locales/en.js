@@ -1,6 +1,8 @@
 const salaryNote = 'Spain, 2026 · Common tax regime. Assumes a permanent contract for the full year, single, under 65, with no dependants or special deductions.';
 
 export default {
+  'settings.privacy': 'Privacy policy',
+  'settings.policy': 'Compound stores inputs, saved scenarios and preferences on your device. The app does not send them to the developer or third parties. It has no ads or analytics. Import reads the JSON file you select. Export writes current inputs to the location you choose, which may sync to a cloud provider. Data stays in the app until you delete it or uninstall. Use Delete all data in Settings to clear local records. Delete exported files separately. For privacy questions, use the support email on the Google Play listing.',
   'category.savings': 'Savings',
   'category.investing': 'Investing',
   'category.borrowing': 'Borrowing',

@@ -4,7 +4,8 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- El nuevo icono de un brote verde aparece en la pestaña del navegador, la cabecera y la guía de bienvenida.
+- La versión para Android funciona sin conexión desde el primer inicio y guarda las copias donde elijas.
 
 ## 0.1.14 - 2026-12-18
 

@@ -50,9 +50,14 @@ test('the walkthrough has one drawing for each page, in the order of the pages',
   assert.deepEqual(drawings, PAGES);
 });
 
+test('the browser tab and page header share the Sprout icon', () => {
+  assert.ok(html.includes('rel="icon" href="./icons/sprout.svg"'));
+  assert.ok(body.match(/<header[^>]*>(.*?)<\/header>/s)[1].includes('src="./icons/sprout.svg"'));
+});
+
 test('the walkthrough shows the workspace brand outside the changing page', () => {
   const [, layer = ''] = body.match(/<div id="onboarding"[^>]*>\s*([\s\S]*?)<div id="onboarding-page"/) ?? [];
-  assert.match(layer, /<use href="icons.svg#brand"/);
+  assert.ok(layer.includes('<img class="icon logo" src="./icons/sprout.svg" alt="">'));
   assert.match(layer, /data-i18n="app.brand"/);
 });
 

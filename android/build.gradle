@@ -1,0 +1,27 @@
+plugins {
+  id 'com.android.application' version '9.5.2'
+}
+
+android {
+  namespace 'io.github.gekyzo.compound'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'io.github.gekyzo.compound'
+    minSdk 26
+    targetSdk 36
+    versionCode 1
+    versionName new groovy.json.JsonSlurper().parse(file('../version.json')).version
+  }
+  sourceSets.main.assets.srcDir 'build/web'
+}
+
+def web = tasks.register('bundleWebAssets', Sync) {
+  from('..') {
+    include 'index.html', 'styles.css', 'workspace.css', 'icons.svg', 'icons/*.png',
+      'icons/*.svg', 'src/**/*.js', 'vendor/design-system/*', 'release-notes/*.md',
+      'version.json', 'manifest.webmanifest'
+    exclude 'icons/source.png'
+  }
+  into layout.buildDirectory.dir('web')
+}
+tasks.named('preBuild').configure { dependsOn web }

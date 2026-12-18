@@ -16,7 +16,7 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
 - **SW-3** At its install the worker downloads the full shell past the HTTP cache, so the shell is
   never a mix of two deploys. It then takes control at once (`skipWaiting`, `clients.claim`).
 - **SW-4** At its activation the worker deletes each cache that is not the current one or
-  `pwa-financial-calculator-manifest` (SW-13). The cache name is `pwa-financial-calculator-shell-v6` for the responsive workspace and local scenarios.
+  `pwa-financial-calculator-manifest` (SW-13). The cache name is `pwa-financial-calculator-shell-v7` for the shared Sprout icon.
 - **SW-5** The worker answers only `GET` requests of its own origin.
 - **SW-6** A request is answered stale-while-revalidate: the cached copy at once, and a fresh copy
   goes into the cache in the background for the next start. The query of the URL is ignored for
@@ -144,7 +144,7 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
   other app there, and Chrome would offer no install.
 - **VER-15** The icons are `icons/icon-192.png`, `icon-512.png` and `icon-maskable-512.png`,
   written by `npm run icons` from the art of `icons/source.png`: a stack of gold coins with a green sprout, on white.
-  The tab shows `icon-192.png`. The art of the maskable icon stays in the safe zone, a circle
+  The tab, page header and walkthrough share `icons/sprout.svg`. The art of the maskable icon stays in the safe zone, a circle
   of radius 0.4 of the side. `icons/logo.png`, 288 px, is the same art with its white background
   made transparent: the white that touches the edge goes, a white inside the art stays.
 - **VER-16** The installed app and the site in Chrome share one storage. The data of the installed
@@ -160,3 +160,7 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
 ## Limits
 
 No way back to an older version. No list of changes in the app.
+
+## Android edition
+
+The Android app loads the packaged web files from a fixed local HTTPS origin without internet permission. It must work offline on first launch. Android delivers updates. Skip service worker registration and hide browser installation and update status. Show the bundled version and a localized privacy policy in Settings. Keep storage separate from the browser and use Android document pickers for JSON backups with the same scope as the web app.

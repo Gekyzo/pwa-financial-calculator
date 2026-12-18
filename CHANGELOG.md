@@ -4,7 +4,8 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- Share the cached Sprout SVG across the favicon, header and onboarding.
+- Build an offline Android App Bundle with local WebView assets and system JSON document pickers.
 
 ## 0.1.14 - 2026-12-18
 

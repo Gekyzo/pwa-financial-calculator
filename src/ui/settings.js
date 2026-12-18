@@ -43,6 +43,7 @@ const renderValues = () => {
 // Writes the fixed text of the page, then the text that a render builds.
 export const applyLanguage = () => {
   document.documentElement.lang = lang;
+  if (window.CompoundAndroid) $('android-privacy').hidden = false;
   document.title = t('app.title');
   // The worker answers the manifest in this language (SW-13).
   const text = { type: 'manifest', lang, name: t('app.title'), description: t('app.description') };
@@ -79,6 +80,7 @@ export const applyLanguage = () => {
 };
 
 const download = (filename, text) => {
+  if (window.CompoundAndroid) return window.CompoundAndroid.save(filename, text);
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
   el('a', { href: url, download: filename }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);

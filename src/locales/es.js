@@ -1,6 +1,8 @@
 const salaryNote = 'España, 2026 · Régimen común. Se supone un contrato indefinido todo el año, una persona soltera menor de 65 años sin dependientes ni deducciones especiales.';
 
 export default {
+  'settings.privacy': 'Política de privacidad',
+  'settings.policy': 'Compound guarda los valores, los escenarios y las preferencias en tu dispositivo. La aplicación no los envía al desarrollador ni a terceros. No incluye publicidad ni analítica. Al importar, lee el archivo JSON que elijas. Al exportar, guarda los valores actuales en la ubicación que elijas, que puede sincronizarse con la nube. Los datos se conservan hasta que los borres o desinstales la aplicación. Usa Borrar todos los datos en Ajustes para eliminar los registros locales. Borra los archivos exportados por separado. Para consultas de privacidad, usa el correo de asistencia de la ficha de Google Play.',
   'category.savings': 'Ahorro',
   'category.investing': 'Inversión',
   'category.borrowing': 'Financiación',

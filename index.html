@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#0d191b" media="(prefers-color-scheme: dark)">
     <title>Calculadora financiera - Compound</title>
     <link rel="manifest" href="./manifest.webmanifest">
-    <link rel="icon" href="./icons/icon-192.png" type="image/png">
+    <link rel="icon" href="./icons/sprout.svg" type="image/svg+xml" sizes="any">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <link rel="stylesheet" href="./vendor/design-system/design-system.css">
     <link rel="stylesheet" href="./styles.css">
@@ -16,7 +16,7 @@
   <body>
     <header class="app-header">
       <div class="top">
-        <a class="brand" href="#loan"><svg class="icon logo" aria-hidden="true"><use href="icons.svg#brand"/></svg><span data-i18n="app.brand"></span></a>
+        <a class="brand" href="#loan"><img class="icon logo" src="./icons/sprout.svg" alt=""><span data-i18n="app.brand"></span></a>
         <nav data-i18n-attr="aria-label:nav.label">
           <button class="nav-item" type="button" data-view="loan">
             <svg class="icon" aria-hidden="true"><use href="icons.svg#loan"/></svg>
@@ -131,6 +131,10 @@
               <button id="show-whatsnew" class="settings-row" type="button" hidden><span class="settings-row-label" data-i18n="settings.whatsNew"></span><span class="chevron" aria-hidden="true">›</span></button>
             </div>
           </div>
+          <details id="android-privacy" hidden>
+            <summary data-i18n="settings.privacy"></summary>
+            <p data-i18n="settings.policy"></p>
+          </details>
           <footer class="about">
             <p class="about-line"><span id="version"></span><span id="version-status" class="version-status" role="status" data-status="checking"><svg data-for="checking" class="icon small" aria-hidden="true"><use href="icons.svg#refresh"/></svg><svg data-for="current" class="icon small" aria-hidden="true"><use href="icons.svg#check-circle"/></svg><svg data-for="outdated" class="icon small" aria-hidden="true"><use href="icons.svg#download"/></svg><svg data-for="unknown" class="icon small" aria-hidden="true"><use href="icons.svg#offline"/></svg><span id="version-status-text" class="version-status-text"></span></span></p>
             <button id="update" class="button accent" type="button" hidden><span data-i18n="settings.update"></span></button>
@@ -151,7 +155,7 @@
     <div id="onboarding" class="onboarding" role="dialog" aria-modal="true" data-i18n-attr="aria-label:onboarding.label" hidden>
       <div class="onboarding-card">
         <div class="onboarding-logo">
-          <svg class="icon logo" aria-hidden="true"><use href="icons.svg#brand"/></svg>
+          <img class="icon logo" src="./icons/sprout.svg" alt="">
           <span data-i18n="app.brand"></span>
         </div>
         <div id="onboarding-page" class="onboarding-page">

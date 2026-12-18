@@ -28,6 +28,8 @@ npm run ds      # copy the design system again from ../pwa-design-system
 
 ## Install on Android
 
+For the bundled Android edition, see the [Google Play release guide](android/README.md).
+
 Open the deployed URL in Chrome. Use the **Install** button of Settings, or Chrome menu →
 **Install app**.
 

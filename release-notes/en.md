@@ -4,7 +4,8 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- A green sprout now marks the browser tab, page header and welcome tour.
+- The Android edition works offline from the first launch and saves backups where you choose.
 
 ## 0.1.14 - 2026-12-18
 

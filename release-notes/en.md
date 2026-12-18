@@ -4,7 +4,7 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
-No change.
+- On phones, the calculator picker now groups calculators by category.
 
 ## 0.1.15 - 2026-12-18
 

@@ -1,6 +1,6 @@
 # How to organise Compound’s calculators
 
-**Recommendation** — Give every calculator a primary category now. Keep all six tools directly accessible in the sidebar and mobile selector. Revisit visible grouping when the catalogue reaches roughly eight to ten tools, or sooner if several categories have multiple entries.
+The mobile selector groups enabled calculators by primary category. The sidebar keeps all enabled calculators in a flat list.
 
 ## What users come to do
 
@@ -41,9 +41,9 @@ Use short headings in both languages. The surrounding interface already establis
 | Non-interactive headings | Related tools stay together and remain directly accessible | Single-item groups consume space, especially when users disable tools |
 | Category-first navigation | Shortens the initial list for a large catalogue | Requires a category decision before opening a tool |
 
-A compact interim layout could put Compound interest, Term deposit and Simple interest under **Savings & Growth**, with **Borrowing** and **Income & Taxes** each containing one tool. That would make Simple interest harder to find for borrowers. Disabling three tools could also leave three headings for three calculators. The flat list is the better fit today.
+A compact interim layout could put Compound interest, Term deposit and Simple interest under **Savings & Growth**, with **Borrowing** and **Income & Taxes** each containing one tool. That would make Simple interest harder to find for borrowers. Disabling three tools could also leave three headings for three calculators. The sidebar keeps a flat list to limit the space used by headings.
 
-When grouping becomes useful, use headings in the sidebar and native HTML `optgroup` elements in the compact selector. Omit empty categories and keep Saved and Settings separate. Check the layout with a reduced set of enabled calculators in both languages. The [calculator specification](spec/07-calculators.md#calculator-categories) defines the internal grouping rules.
+Use native HTML `optgroup` elements in the compact selector. Omit empty categories and keep Saved and Settings separate. Check the layout with a reduced set of enabled calculators in both languages. The [calculator specification](spec/07-calculators.md#calculator-categories) defines the internal grouping rules.
 
 ## Suggested expansion order
 

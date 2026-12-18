@@ -28,7 +28,7 @@
 | `src/ui/controls.js` | Icon and control builders, result formatting | `ui/context`, `number` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `ui/context` |
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
-| `src/ui/nav.js` | The navigation, the change and the slide of a section | `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
+| `src/ui/nav.js` | The navigation, the change and the slide of a section | `calculators`, `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
 | `src/ui/calculator.js` | The five calculator sections: their fields, results and chart and table by year | `ui/saved`, `calculators`, `inputs`, `number`, `ui/context`, `ui/controls` |
 | `src/ui/settings.js` | Settings, Delete all data (SET-2), and the text of the page in its language | `inputs`, `storage`, `i18n`, `number`, `modules`, `ui/context`, `ui/update`, `ui/onboarding` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |

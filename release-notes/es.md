@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- En el móvil, el selector ahora agrupa las calculadoras por categoría.
 
 ## 0.1.15 - 2026-12-18
 

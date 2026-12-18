@@ -1,6 +1,7 @@
+import { groupCalculators } from '#calculators';
 import { direction, slideTo } from '#sections';
 import { visibleSections } from '#modules';
-import { $, t, ui, off, render, scroller, guardClick } from '#ui/context';
+import { $, el, t, ui, off, render, scroller, guardClick } from '#ui/context';
 import { checkVersion } from '#ui/update';
 import { showNavButton } from '#ui/dust';
 
@@ -30,7 +31,13 @@ export const renderNav = () => {
   if (!sections.includes(ui.view)) ui.view = sections[0];
   if (location.hash !== '#' + ui.view) history.replaceState(null, '', '#' + ui.view);
   document.querySelector('.brand').href = '#' + sections[0];
-  $('route').replaceChildren(...sections.map(key => new Option(t('nav.' + key), key, false, ui.view === key)));
+  const option = key => new Option(t('nav.' + key), key);
+  const groups = groupCalculators(sections).map(({ category, ids }) =>
+    el('optgroup', { label: t('category.' + category) }, ids.map(option)),
+  );
+  const picker = $('route');
+  picker.replaceChildren(...groups, option('settings'), option('saved'));
+  picker.value = ui.view;
   for (const box of document.querySelectorAll('[data-module]')) {
     box.checked = !off.includes(box.dataset.module);
   }

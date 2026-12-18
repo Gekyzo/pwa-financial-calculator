@@ -139,7 +139,7 @@ The name of the app is Compound in `es` and in `en`.
 ## Calculator categories
 
 - **CALC-25** Each calculator has one primary category. Savings includes term deposit, Borrowing includes loan, Income & Taxes includes salary and Financial maths includes simple interest. Investing includes Compound interest (Interés compuesto, internal ID `savings`) and Save vs invest (Ahorrar vs. invertir). Each category has an English and Spanish label.
-- **CALC-26** Group supplied sections in category order, preserving section order within each group. Omit empty categories, Saved and Settings. Keep the sidebar and compact selector flat in their existing order. See the [category assessment](../calculator-categories.md).
+- **CALC-26** Group supplied sections in category order, preserving section order within each group. In the compact selector, render each nonempty category as a localized native `optgroup`. Keep Settings and Saved as standalone options after the groups. Keep the sidebar flat in its existing order. See the [category assessment](../calculator-categories.md).
 
 ## Saving versus investing
 

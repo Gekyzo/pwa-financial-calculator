@@ -4,6 +4,10 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+No change.
+
+## 0.1.14 - 2026-12-18
+
 - Choose months or years for any term. Switching units converts the value automatically.
 - Track your deposit and accrued interest after withholding in a monthly chart and table.
 - Compare savings and investment gains above your contributions on the same scale. The loan chart separates principal repaid from interest paid and tracks the remaining debt.

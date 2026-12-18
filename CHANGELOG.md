@@ -4,6 +4,10 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+No change.
+
+## 0.1.14 - 2026-12-18
+
 - Persist term units per calculator and normalize monthly durations before computing schedules.
 - Reuse the deposit growth formula for a monthly accrual table and stacked net balance chart.
 - Share stacked area rendering across schedules. Track cumulative loan repayments and both comparison returns by year.

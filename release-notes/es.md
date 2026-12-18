@@ -4,6 +4,10 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+No change.
+
+## 0.1.14 - 2026-12-18
+
 - Elige meses o años en cualquier plazo. Al cambiar de unidad, el valor se convierte automáticamente.
 - Consulta la evolución de tu depósito y los intereses acumulados tras la retención en un gráfico y una tabla mensual.
 - Compara los intereses del ahorro y las ganancias de la inversión sobre tus aportaciones con la misma escala. El gráfico del préstamo separa el capital amortizado de los intereses pagados y muestra la deuda pendiente.

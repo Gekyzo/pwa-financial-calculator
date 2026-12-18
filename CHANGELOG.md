@@ -4,7 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
-No change.
+- Separate mobile result width from the 660px sticky positioning breakpoint.
 
 ## 0.1.16 - 2026-12-18
 

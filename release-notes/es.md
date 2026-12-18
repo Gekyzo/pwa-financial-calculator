@@ -4,7 +4,7 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
-No change.
+- La ilustración del resultado mantiene su tamaño al abrir el teclado en el móvil.
 
 ## 0.1.16 - 2026-12-18
 

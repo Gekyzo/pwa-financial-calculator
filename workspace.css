@@ -989,9 +989,6 @@ body {
     #output {
       display: contents;
     }
-    #output .hero {
-      grid-row: 1;
-    }
     #output.stale .hero,
     #output.stale .breakdown {
       opacity: 0.5;
@@ -1005,8 +1002,6 @@ body {
     .hero:not(.loan) b {
       font-size: clamp(28px, 8vw, 40px);
     }
-  }
-  @media (min-height: 660px) and (max-width: 740px) {
     main:has(.calc:not([hidden])) {
       --gutter: max(4vw, 50vw - 280px);
       width: 100%;
@@ -1016,17 +1011,21 @@ body {
     #output .result-strip {
       display: block;
       grid-row: 1;
+      margin-inline: calc(-1 * var(--gutter));
+    }
+    #output .hero {
+      border-radius: 0;
+    }
+  }
+  @media (min-height: 660px) and (max-width: 740px) {
+    #output .result-strip {
       position: sticky;
       /* Pin the result flush with the top edge of the scroll area. */
       top: calc(-1 * var(--main-inset));
-      margin-inline: calc(-1 * var(--gutter));
       padding-bottom: 12px;
       margin-bottom: -12px;
       background: var(--page);
       z-index: 2;
-    }
-    #output .hero {
-      border-radius: 0;
     }
     .form :focus {
       scroll-margin-top: 155px;

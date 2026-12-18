@@ -19,3 +19,10 @@ export const deposit = ({ amount, rate, months, compounding, tax }) => {
   const apy = ((growth(r, months) ** (12 / months)) - 1) * 100;
   return { gross, tax: withheld, net, final: amount + net, apy };
 };
+
+// Accrued values at each month-end, regardless of when interest is paid out.
+export const depositSchedule = (values) => Array.from({ length: values.months }, (_, index) => {
+  const month = index + 1;
+  const { gross, tax, net, final } = deposit({ ...values, months: month });
+  return { month, gross, tax, net, balance: final };
+});

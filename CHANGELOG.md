@@ -4,6 +4,14 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+- Reuse the deposit growth formula for a monthly accrual table and stacked net balance chart.
+- Share stacked area rendering across schedules. Track cumulative loan repayments and both comparison returns by year.
+- Stack cumulative interest above contributions in the balance chart while keeping yearly interest in the savings table.
+
+- Rename the savings calculator to Compound interest and group it under Investing while preserving the `savings` ID.
+- Compare monthly saving and investing with two balance series, yearly differences and offline shell v6.
+- Add bilingual calculator categories and group enabled tools independently of navigation order.
+- Style the walkthrough with workspace tokens and the shared brand sprite.
 - Adopt responsive calculator workspaces with interactive balance charts, hash navigation, localized scenario storage and offline shell v5.
 - Compare two gross salaries using the same payment schedule and show signed net differences.
 - Add offline Spanish payroll estimates with 2026 withholding and employee contribution rules.

@@ -4,6 +4,13 @@ What changes for you in each version of the app. The newest version is first.
 
 ## Unreleased
 
+- Track your deposit and accrued interest after withholding in a monthly chart and table.
+- Compare savings and investment gains above your contributions on the same scale. The loan chart separates principal repaid from interest paid and tracks the remaining debt.
+- The Compound interest chart shows earned interest stacked above your contributions.
+
+- Find the Savings calculator under **Compound interest**. Your saved values stay the same.
+- Compare saving and investing the same amount each month and see the difference year by year.
+- The introduction now matches the calculator screens in light and dark mode.
 - Adjust values with sliders, explore yearly balances in a chart or table, and save scenarios on this device to revisit or edit.
 - Compare two gross salaries to see the net difference per month, per year and per extra payment.
 - Estimate your take-home pay in Spain from your gross annual salary, with 12 or 14 payments.

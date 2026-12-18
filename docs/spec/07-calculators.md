@@ -1,6 +1,6 @@
 # Calculators
 
-The domain of the app: five calculators of money. Each one is a section and a module (MOD-1).
+The domain of the app: six calculators of money. Each one is a section and a module (MOD-1).
 The name of the app is Compound in `es` and in `en`.
 
 ## Numbers
@@ -26,6 +26,7 @@ The name of the app is Compound in `es` and in `en`.
   the rest of the payment goes to the principal. The last month pays what is left, so the balance
   closes at 0. The schedule groups the months by year: principal, interest and the balance at its
   end. 200 000 € at 3.2 % over 25 years is 969.36 € a month.
+  Stack cumulative interest paid above principal repaid and overlay the remaining balance as a dashed line.
 
 ## Deposit
 
@@ -33,6 +34,7 @@ The name of the app is Compound in `es` and in `en`.
   (TIN). The interest is paid at maturity (`P·r·m/12`), monthly (`P·((1+r/12)^m − 1)`) or
   annually (`P·((1+r)^(m/12) − 1)`). The withholding, a percent of the gross interest, comes off
   it; Spain withholds 19 %. The final amount is the deposit plus the net interest.
+  Show monthly accrued net interest stacked above the original deposit, starting at zero interest. The monthly table lists cumulative gross interest, withholding, net interest and net balance. Accrual does not imply a monthly payout.
 - **CALC-6** The APY (TAE) is the growth of 1 € over the term, taken to one year:
   `growth^(12/m) − 1`. Monthly compounding at 3 % is 3.042 %.
 
@@ -42,6 +44,7 @@ The name of the app is Compound in `es` and in `en`.
   compounded monthly at the annual rate `r`: `P(1+i)^n + C·((1+i)^n − 1)/i` with `i = r/12`, and
   `P + C·n` for a rate of 0. The table has a row for each year: what was put in up to its end, the
   interest of that year and the balance at its end.
+  Stack cumulative interest above contributions. The lower boundary starts at the initial amount and the upper boundary tracks the total balance. Each year’s tooltip shows both amounts and the balance.
 
 ## Simple interest
 
@@ -61,6 +64,7 @@ The name of the app is Compound in `es` and in `en`.
   | loan | amount, rate, years | payment, total interest, total paid; a table by year |
   | deposit | amount, rate, months, compounding, withholding | final amount, net interest, gross interest, withheld, APY |
   | savings | initial amount, monthly contribution, rate, years | final balance, contributed, interest; a table by year |
+  | invest | monthly contribution, savings rate, investment return, years | difference, savings balance, investment balance, contributed and a yearly comparison |
   | interest | solve, principal, rate, years, interest | the unknown that it solves |
   | salary | gross annual pay, payments | ordinary monthly net, each extra if applicable, annual net, contributions, withholding and rate |
 
@@ -123,4 +127,13 @@ The name of the app is Compound in `es` and in `en`.
 - **CALC-21** The library starts empty. A valid calculation can be saved under a nonblank name of up to 64 characters. Store the calculator ID, its field texts, format, numeric record ID and name under `pwa-financial-calculator.scenarios`. Local scenarios are separate from v1 input backups and cleared by Delete all data. Invalid stored collections are quarantined. Failed writes show a warning.
 - **CALC-22** Opening loads a copy over that calculator's current inputs. Editing retains the ID until explicit save or leaving the calculator. New starts at defaults. Ask before enabling a disabled calculator. Duplicating creates an independent entry. Confirm single or multiple deletion.
 - **CALC-23** Search names, filter by calculator, order by most recent save, name or tool, and paginate six at a time. Select page applies to the visible records. Recompute amounts from stored fields using the active number format.
-- **CALC-24** Range controls offer common values for loan, deposit and savings inputs. Direct entry retains the full limits of CALC-9. A slider at its endpoint never changes typed text until moved. During invalid entry, disable saving and dim any prior result.
+- **CALC-24** Range controls offer common values for loan, deposit, savings and investment comparison inputs. Direct entry retains the full limits of CALC-9. A slider at its endpoint never changes typed text until moved. During invalid entry, disable saving and dim any prior result.
+
+## Calculator categories
+
+- **CALC-25** Each calculator has one primary category. Savings includes term deposit, Borrowing includes loan, Income & Taxes includes salary and Financial maths includes simple interest. Investing includes Compound interest (Interés compuesto, internal ID `savings`) and Save vs invest (Ahorrar vs. invertir). Each category has an English and Spanish label.
+- **CALC-26** Group supplied sections in category order, preserving section order within each group. Omit empty categories, Saved and Settings. Keep the sidebar and compact selector flat in their existing order. See the [category assessment](../calculator-categories.md).
+
+## Saving versus investing
+
+- **CALC-27** Start both balances at zero and apply CALC-7 separately to the same month-end contribution (default €100, zero allowed). Use nominal annual rates from 0 to 100% (defaults 0% saved and 5% invested) over 1–60 whole years (default 10). Show investment minus savings, including negative differences. Plot savings and investments separately on the same scale, stacking each cumulative return above the common contributions, and show both balances and the difference for each year in the table. Explain that rates are assumptions and exclude fees and taxes.

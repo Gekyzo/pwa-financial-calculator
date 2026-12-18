@@ -1,4 +1,4 @@
-const CACHE = 'pwa-financial-calculator-shell-v5';
+const CACHE = 'pwa-financial-calculator-shell-v6';
 
 const SHELL = [
   './',

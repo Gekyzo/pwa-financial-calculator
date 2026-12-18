@@ -30,6 +30,10 @@
             <svg class="icon" aria-hidden="true"><use href="icons.svg#savings"/></svg>
             <span data-i18n="nav.savings"></span>
           </button>
+          <button class="nav-item" type="button" data-view="invest">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#invest"/></svg>
+            <span data-i18n="nav.invest"></span>
+          </button>
           <button class="nav-item" type="button" data-view="interest">
             <svg class="icon" aria-hidden="true"><use href="icons.svg#interest"/></svg>
             <span data-i18n="nav.interest"></span>
@@ -59,6 +63,7 @@
       <section id="loan" class="calc" hidden></section>
       <section id="deposit" class="calc" hidden></section>
       <section id="savings" class="calc" hidden></section>
+      <section id="invest" class="calc" hidden></section>
       <section id="interest" class="calc" hidden></section>
       <section id="salary" class="calc" hidden></section>
 
@@ -108,6 +113,7 @@
               <label class="switch"><span data-i18n="nav.loan"></span><input class="switch-input" type="checkbox" role="switch" data-module="loan"></label>
               <label class="switch"><span data-i18n="nav.deposit"></span><input class="switch-input" type="checkbox" role="switch" data-module="deposit"></label>
               <label class="switch"><span data-i18n="nav.savings"></span><input class="switch-input" type="checkbox" role="switch" data-module="savings"></label>
+              <label class="switch"><span data-i18n="nav.invest"></span><input class="switch-input" type="checkbox" role="switch" data-module="invest"></label>
               <label class="switch"><span data-i18n="nav.interest"></span><input class="switch-input" type="checkbox" role="switch" data-module="interest"></label>
               <label class="switch"><span data-i18n="nav.salary"></span><input class="switch-input" type="checkbox" role="switch" data-module="salary"></label>
             </div>
@@ -143,31 +149,38 @@
     </div>
 
     <div id="onboarding" class="onboarding" role="dialog" aria-modal="true" data-i18n-attr="aria-label:onboarding.label" hidden>
-      <img class="onboarding-logo" src="./icons/logo.png" alt="">
-      <div id="onboarding-page" class="onboarding-page">
-        <div class="onboarding-art">
-          <svg data-page="welcome" viewBox="0 0 240 160" aria-hidden="true">
-            <rect class="art-card" x="70" y="16" width="100" height="128" rx="12"/>
-            <path class="art-accent" d="M90 50h60M90 74h44M90 98h52"/>
-            <circle class="art-solid" cx="170" cy="130" r="18"/>
-            <path class="art-on-solid" d="M170 122v16M162 130h16"/>
-          </svg>
-          <svg data-page="offline" viewBox="0 0 240 160" aria-hidden="true">
-            <rect class="art-card" x="70" y="16" width="100" height="128" rx="12"/>
-            <path class="art-accent" d="M96 70a34 34 0 0 1 48 0M106 82a20 20 0 0 1 28 0"/>
-            <circle class="art-accent" cx="120" cy="96" r="4"/>
-            <path d="M92 52l56 64"/>
-          </svg>
+      <div class="onboarding-card">
+        <div class="onboarding-logo">
+          <svg class="icon logo" aria-hidden="true"><use href="icons.svg#brand"/></svg>
+          <span data-i18n="app.brand"></span>
         </div>
-        <div aria-live="polite">
-          <h2 id="onboarding-title" class="onboarding-title"></h2>
-          <p id="onboarding-text" class="onboarding-text"></p>
+        <div id="onboarding-page" class="onboarding-page">
+          <div class="onboarding-art">
+            <svg data-page="welcome" viewBox="0 0 240 160" aria-hidden="true">
+              <rect class="art-card" x="70" y="16" width="100" height="128" rx="12"/>
+              <path class="art-accent" d="M88 40h36M88 52h22"/>
+              <path class="art-soft" d="M88 110V96l19-16 13 6 30-24v48Z"/>
+              <circle class="art-solid" cx="150" cy="62" r="4"/>
+              <circle class="art-solid" cx="170" cy="130" r="18"/>
+              <path class="art-on-solid" d="M170 122v16M162 130h16"/>
+            </svg>
+            <svg data-page="offline" viewBox="0 0 240 160" aria-hidden="true">
+              <rect class="art-card" x="70" y="16" width="100" height="128" rx="12"/>
+              <path class="art-accent" d="M96 70a34 34 0 0 1 48 0M106 82a20 20 0 0 1 28 0"/>
+              <circle class="art-accent" cx="120" cy="96" r="4"/>
+              <path d="M92 52l56 64"/>
+            </svg>
+          </div>
+          <div aria-live="polite">
+            <h2 id="onboarding-title" class="onboarding-title"></h2>
+            <p id="onboarding-text" class="onboarding-text"></p>
+          </div>
         </div>
-      </div>
-      <div id="onboarding-dots" class="onboarding-dots" role="img"></div>
-      <div class="onboarding-actions">
-        <button id="onboarding-skip" class="button outline quiet" type="button" data-i18n="onboarding.skip"></button>
-        <button id="onboarding-next" class="button primary" type="button"></button>
+        <div id="onboarding-dots" class="onboarding-dots" role="img"></div>
+        <div class="onboarding-actions">
+          <button id="onboarding-skip" class="button outline quiet" type="button" data-i18n="onboarding.skip"></button>
+          <button id="onboarding-next" class="button primary" type="button"></button>
+        </div>
       </div>
     </div>
 

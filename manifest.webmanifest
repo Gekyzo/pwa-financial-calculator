@@ -1,7 +1,7 @@
 {
   "name": "Financial calculator - Compound",
   "short_name": "Compound",
-  "description": "Calculator for loans, deposits, savings, interest and salary",
+  "description": "Calculator for loans, deposits, savings, investing, interest and salary",
   "lang": "en",
   "id": "/pwa-financial-calculator/",
   "start_url": "./",

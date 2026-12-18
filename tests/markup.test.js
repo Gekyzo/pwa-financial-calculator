@@ -50,9 +50,10 @@ test('the walkthrough has one drawing for each page, in the order of the pages',
   assert.deepEqual(drawings, PAGES);
 });
 
-test('the walkthrough shows the app icon first, out of the page that changes, with no text', () => {
+test('the walkthrough shows the workspace brand outside the changing page', () => {
   const [, layer = ''] = body.match(/<div id="onboarding"[^>]*>\s*([\s\S]*?)<div id="onboarding-page"/) ?? [];
-  assert.match(layer, /^<img class="onboarding-logo" src="\.\/icons\/logo\.png" alt="">\s*$/);
+  assert.match(layer, /<use href="icons.svg#brand"/);
+  assert.match(layer, /data-i18n="app.brand"/);
 });
 
 test('the walkthrough has Saltar and the next button in one bar at the bottom, Saltar first', () => {

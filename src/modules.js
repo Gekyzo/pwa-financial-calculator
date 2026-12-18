@@ -1,10 +1,10 @@
 import { SECTIONS } from '#sections';
 
 // The modules that the user can turn off in Settings, by id.
-export const MODULES = ['loan', 'deposit', 'savings', 'interest', 'salary'];
+export const MODULES = ['loan', 'deposit', 'savings', 'invest', 'interest', 'salary'];
 
 // The sections that a module shows.
-const SECTIONS_OF = { loan: ['loan'], deposit: ['deposit'], savings: ['savings'], interest: ['interest'], salary: ['salary'] };
+const SECTIONS_OF = { loan: ['loan'], deposit: ['deposit'], savings: ['savings'], invest: ['invest'], interest: ['interest'], salary: ['salary'] };
 
 // The sections of the bottom bar, in their order, without the sections of the modules in `off`.
 export const visibleSections = (off) => {

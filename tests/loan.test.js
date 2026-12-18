@@ -54,3 +54,15 @@ test('the input is not changed', () => {
   loan(input);
   assert.deepEqual(input, { amount: 1000, rate: 3, years: 2 });
 });
+
+test('stacked repayments reconcile with the remaining balance and total paid', () => {
+  for (const rate of [0, 3.2]) {
+    const result = loan({ amount: 10000, rate, years: 5 });
+    for (const row of result.years) {
+      assert.equal(round2(row.repaid + row.balance), 10000);
+      assert.equal(row.interestPaid, sum(result.years.slice(0, row.year), 'interest'));
+      assert.equal(row.totalPaid, round2(row.repaid + row.interestPaid));
+    }
+    assert.equal(result.years.at(-1).totalPaid, result.totalPaid);
+  }
+});

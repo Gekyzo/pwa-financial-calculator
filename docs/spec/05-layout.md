@@ -9,7 +9,7 @@ The header holds calculator tabs and shortcuts to Saved and Settings. It wraps o
 
 ## Navigation
 
-- **NAV-1** The sections are `loan`, `deposit`, `savings`, `interest`, `salary` and `settings`, in the order of `SECTIONS`. The navigation
+- **NAV-1** The sections are `loan`, `deposit`, `savings`, `invest`, `interest`, `salary` and `settings`, in the order of `SECTIONS`. The navigation
   shows one item for each section that is on (MOD-1). The current one has
   `aria-current="page"`, and the document title identifies the view. Saved is an independent library shortcut. Hash routes support direct links and browser history.
 - **NAV-2** A horizontal slide of at least 60 px that starts in the header or the content, out of
@@ -49,3 +49,5 @@ The header holds calculator tabs and shortcuts to Saved and Settings. It wraps o
   forward, **Skip** and Escape close it, a slide or the arrow keys turn a page. The last page has
   **Start** in place of **Next**, and no **Skip**.
 - **ONB-3** A close stores the flag. **Show the introduction** in Settings opens it again.
+
+- **ONB-4** The walkthrough uses a centered workspace card with the Compound wordmark above the changing page and progress indicators and actions below it.

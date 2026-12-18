@@ -1001,3 +1001,26 @@ body {
 @media (prefers-color-scheme: dark) {
   [data-theme='system'] .hero:before { opacity: 0.7; }
 }
+
+.schedule .legend {
+  display: inline-block;
+  margin-right: 18px;
+}
+.schedule .legend.secondary:before {
+  background: var(--gold);
+}
+.schedule .legend.remaining:before {
+  height: 0;
+  width: 18px;
+  border-top: 3px dashed var(--sub);
+  vertical-align: middle;
+  background: none;
+}
+.schedule .point.remaining { color: var(--sub); }
+.schedule h3 { margin: 20px 0 4px; font-size: 1rem; flex-wrap: wrap; }
+.schedule .point.secondary { color: var(--gold); }
+#invest .assumptions {
+  color: var(--sub);
+  font-size: var(--small);
+  line-height: 1.5;
+}

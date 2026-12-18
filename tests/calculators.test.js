@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { IDS, CALCULATORS, shownFields } from '#calculators';
+import { CATALOGS } from '#i18n';
+import { visibleSections } from '#modules';
+import { CATEGORIES, groupCalculators, IDS, CALCULATORS, shownFields } from '#calculators';
 
 test('the calculators, in the order of the navigation', () => {
-  assert.deepEqual(IDS, ['loan', 'deposit', 'savings', 'interest', 'salary']);
+  assert.deepEqual(IDS, ['loan', 'deposit', 'savings', 'invest', 'interest', 'salary']);
   assert.deepEqual(Object.keys(CALCULATORS), IDS);
 });
 
@@ -50,4 +52,42 @@ test('simple interest gives the solved value in its kind', () => {
 
 test('a calculator with no choice field asks all its fields', () => {
   assert.equal(shownFields('loan', {}).length, CALCULATORS.loan.fields.length);
+});
+
+test('each calculator belongs to one category and every category has a translated name', () => {
+  for (const catalog of Object.values(CATALOGS)) {
+    for (const category of CATEGORIES) assert.ok(catalog['category.' + category]);
+  }
+  assert.deepEqual(groupCalculators(), [
+    { category: 'savings', ids: ['deposit'] },
+    { category: 'investing', ids: ['savings', 'invest'] },
+    { category: 'borrowing', ids: ['loan'] },
+    { category: 'incomeTaxes', ids: ['salary'] },
+    { category: 'financialMaths', ids: ['interest'] },
+  ]);
+  assert.deepEqual(groupCalculators().flatMap(group => group.ids).sort(), [...IDS].sort());
+});
+
+test('grouping skips empty categories and utility views when calculators are disabled', () => {
+  assert.deepEqual(groupCalculators([...visibleSections(['deposit', 'loan', 'salary', 'interest', 'invest']), 'saved']), [
+    { category: 'investing', ids: ['savings'] },
+  ]);
+  assert.deepEqual(groupCalculators(visibleSections(IDS)), []);
+});
+
+test('monthly deposit accrual matches the net maturity amount for every payment option', () => {
+  for (const compounding of ['maturity', 'monthly', 'annual']) {
+    for (const months of [1, 18, 120]) {
+      const values = { amount: 10000, rate: 3, tax: 19, months, compounding };
+      const { results, table } = CALCULATORS.deposit.compute(values);
+      assert.equal(table.rows.length, months);
+      assert.equal(table.rows.at(-1).month, months);
+      assert.equal(table.rows.at(-1).balance, results[0].value);
+      assert.equal(table.rows.at(-1).net, results[1].value);
+      for (const row of table.rows) {
+        assert.equal(row.net, row.gross - row.tax);
+        assert.equal(row.balance, values.amount + row.net);
+      }
+    }
+  }
 });

@@ -1,6 +1,6 @@
 // Savings with an initial amount and a contribution at the end of each month, compounded
 // monthly. `rate` is the annual nominal rate in percent. Each row of `years` holds what was put
-// in up to the end of that year, the interest of that year and the balance at its end.
+// in, annual and cumulative interest, and the closing balance.
 export const savings = ({ initial, monthly, rate, years }) => {
   const months = Math.round(years * 12);
   const i = rate / 100 / 12;
@@ -14,7 +14,23 @@ export const savings = ({ initial, monthly, rate, years }) => {
     row.contributed = initial + monthly * month;
     row.interest += interest;
     row.balance = balance;
+    row.cumulativeInterest = Math.max(0, balance - row.contributed);
   }
   const contributed = initial + monthly * months;
   return { final: balance, contributed, interest: balance - contributed, years: byYear };
+};
+
+// Compare equal month-end contributions from a zero opening balance.
+export const compareSavings = ({ monthly, savingRate, investingRate, years }) => {
+  const project = (rate) => savings({ initial: 0, monthly, rate, years });
+  const saved = project(savingRate);
+  const invested = project(investingRate);
+  return invested.years.map(({ year, contributed, balance }, index) => {
+    const cash = saved.years[index].balance;
+    return {
+      year, contributed, cash, invested: balance, difference: balance - cash,
+      cashInterest: saved.years[index].cumulativeInterest,
+      investmentGain: invested.years[index].cumulativeInterest,
+    };
+  });
 };

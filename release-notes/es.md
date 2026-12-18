@@ -4,6 +4,13 @@ Lo que cambia para ti en cada versión de la app. La versión más nueva va prim
 
 ## Unreleased
 
+- Consulta la evolución de tu depósito y los intereses acumulados tras la retención en un gráfico y una tabla mensual.
+- Compara los intereses del ahorro y las ganancias de la inversión sobre tus aportaciones con la misma escala. El gráfico del préstamo separa el capital amortizado de los intereses pagados y muestra la deuda pendiente.
+- En el gráfico de interés compuesto, los intereses acumulados aparecen sobre el total aportado.
+
+- La calculadora de ahorro ahora se llama **Interés compuesto**. Se conservan tus datos guardados.
+- Compara cuánto tendrías al ahorrar o invertir la misma cantidad cada mes y consulta la diferencia año a año.
+- La introducción ahora comparte el diseño de las calculadoras en modo claro y oscuro.
 - Ajusta los valores con controles deslizantes, consulta los saldos anuales en un gráfico o una tabla y guarda escenarios en este dispositivo para revisarlos o editarlos.
 - Compara dos sueldos brutos para ver la diferencia neta al mes, al año y en cada paga extra.
 - Calcula tu sueldo neto en España a partir del bruto anual y consulta cuánto cobrarías en 12 o 14 pagas.

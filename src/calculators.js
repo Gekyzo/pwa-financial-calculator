@@ -1,14 +1,16 @@
 import { loan } from '#loan';
-import { deposit, COMPOUNDING } from '#deposit';
-import { savings } from '#savings';
+import { deposit, depositSchedule, COMPOUNDING } from '#deposit';
+import { compareSavings, savings } from '#savings';
 import { simpleInterest, SOLVE } from '#interest';
 import { salary } from '#salary';
+
+export const CATEGORIES = ['savings', 'investing', 'borrowing', 'incomeTaxes', 'financialMaths'];
 
 // The calculators, in the order of the navigation. A field is a number of a `kind` (money,
 // percent, years, months) between `min` and `max`, whole when `whole`, or a `choice` of
 // `options`, with a paragraph about the chosen option when `explained`. `initial` is its value before the user types one. `compute` takes the values of the
 // fields and gives the results as `{ key, kind, value }` and, for some, a table by year.
-export const IDS = ['loan', 'deposit', 'savings', 'interest', 'salary'];
+export const IDS = ['loan', 'deposit', 'savings', 'invest', 'interest', 'salary'];
 
 const MAX_MONEY = 1e9;
 const money = (name, initial, min = 0.01) => ({ name, kind: 'money', min, max: MAX_MONEY, initial });
@@ -19,6 +21,7 @@ const result = (key, kind, value) => ({ key, kind, value });
 
 export const CALCULATORS = {
   loan: {
+    category: 'borrowing',
     fields: [money('amount', 200000), percent('rate', 3.2), { name: 'years', kind: 'years', min: 1, max: 50, whole: true, initial: 25 }],
     compute: (values) => {
       const out = loan(values);
@@ -41,6 +44,7 @@ export const CALCULATORS = {
     },
   },
   deposit: {
+    category: 'savings',
     fields: [
       money('amount', 10000),
       percent('rate', 3),
@@ -58,10 +62,18 @@ export const CALCULATORS = {
           result('withheld', 'money', out.tax),
           result('apy', 'percent', out.apy),
         ],
+        table: {
+          columns: [
+            { key: 'month', kind: 'count' },
+            ...['gross', 'tax', 'net', 'balance'].map((key) => ({ key, kind: 'money' })),
+          ],
+          rows: depositSchedule(values),
+        },
       };
     },
   },
   savings: {
+    category: 'investing',
     fields: [
       money('initial', 1000, 0),
       money('monthly', 100, 0),
@@ -88,7 +100,33 @@ export const CALCULATORS = {
       };
     },
   },
+  invest: {
+    category: 'investing',
+    fields: [
+      money('monthly', 100, 0),
+      percent('savingRate', 0),
+      percent('investingRate', 5),
+      { name: 'years', kind: 'years', min: 1, max: 60, whole: true, initial: 10 },
+    ],
+    compute: (values) => {
+      const rows = compareSavings(values);
+      const final = rows.at(-1);
+      return {
+        results: ['difference', 'cash', 'invested', 'contributed'].map((key) => result(key, 'money', final[key])),
+        table: {
+          columns: [
+            { key: 'year', kind: 'count' },
+            { key: 'cash', kind: 'money' },
+            { key: 'invested', kind: 'money' },
+            { key: 'difference', kind: 'money' },
+          ],
+          rows,
+        },
+      };
+    },
+  },
   interest: {
+    category: 'financialMaths',
     fields: [
       choice('solve', SOLVE, true),
       money('principal', 5000),
@@ -106,6 +144,7 @@ export const CALCULATORS = {
     },
   },
   salary: {
+    category: 'incomeTaxes',
     fields: [
       choice('salaryMode', ['single', 'compare']),
       money('gross', 30000, 0),
@@ -149,3 +188,11 @@ export const shownFields = (id, values) => {
     field.name === 'gross' && values.salaryMode === 'compare' ? { ...field, label: 'firstGross' } : field,
   );
 };
+
+// Accept visible sections so callers can include Settings and Saved without special cases.
+export const groupCalculators = (sections = IDS) => CATEGORIES
+  .map(category => ({
+    category,
+    ids: sections.filter(id => CALCULATORS[id]?.category === category),
+  }))
+  .filter(group => group.ids.length > 0);

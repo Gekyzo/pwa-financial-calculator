@@ -21,6 +21,9 @@ export const loan = ({ amount, rate, years }) => {
     row.principal = round2(row.principal + principal);
     row.interest = round2(row.interest + interest);
     row.balance = balance;
+    row.repaid = round2(amount - balance);
+    row.interestPaid = totalInterest;
+    row.totalPaid = round2(row.repaid + totalInterest);
   }
   return { payment, months, totalInterest, totalPaid: round2(amount + totalInterest), years: byYear };
 };

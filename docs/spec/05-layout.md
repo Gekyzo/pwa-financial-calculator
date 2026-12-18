@@ -5,16 +5,13 @@ Rules of `src/sections.js`, `src/modules.js`, `src/onboarding.js` and the views 
 
 ## Size classes
 
-The size classes, the navigation element, the `pane` layout and the safe areas are the rules
-LAY-1 to LAY-4 of the design system (04-design-system). No section of this app has a list at this
-time, so none uses the `pane` layout (LAY-3): a calculator is one centred column in each size
-class (CALC-14).
+The header holds calculator tabs and shortcuts to Saved and Settings. It wraps on tablets and uses a native picker on narrow phones. The workspace pairs inputs with results above 740px. On smaller screens the headline result precedes the inputs and stays visible while adjusting values on taller phones. The layout respects safe areas, handedness and reduced motion.
 
 ## Navigation
 
 - **NAV-1** The sections are `loan`, `deposit`, `savings`, `interest`, `salary` and `settings`, in the order of `SECTIONS`. The navigation
   shows one item for each section that is on (MOD-1). The current one has
-  `aria-current="page"`, and its title is the title of the header.
+  `aria-current="page"`, and the document title identifies the view. Saved is an independent library shortcut. Hash routes support direct links and browser history.
 - **NAV-2** A horizontal slide of at least 60 px that starts in the header or the content, out of
   a row and of a field, goes to the next section (slide left) or the previous one (slide right).
   It stops at the first and the last section. The content comes in from its side.
@@ -32,7 +29,7 @@ class (CALC-14).
 
 ## Settings
 
-- **SET-1** Settings is a column of groups, each a `list-group-head` above a `list-group` of
+- **SET-1** Settings uses responsive groups, each a `list-group-head` above a `list-group` of
   settings rows, as in pwa-shopping-list: **Backup** (**Export**, **Import**, **Delete all data**), **Preferences**
   (**Language**, **Number and date format**, **Hand**, **Theme**), **Modules** (MOD-1), **App**
   (INS-2) and **Help** (ONB-3), then the version lines (VER-4). A row of Preferences shows its

@@ -4,7 +4,7 @@ The shared tokens, base rules, components, layouts and icon rules come from `pwa
 Its rules DS-1 to DS-8 are in its `docs/spec/01-design-system.md`, and LAY-1 to LAY-4 in its
 `docs/spec/02-layout.md`. `vendor/design-system/SOURCE.json` names the version and the commit that
 this app uses. `tests/design.test.js` runs each rule of `vendor/design-system/rules.js` over the
-files of the app, with no skip. `designs/index.html` shows each part, shared and own.
+shared kit and its extensions in styles.css. The separate workspace.css styles the app header, calculator workspace, scenario dialog, library and settings layout. It uses the shared font and appearance preferences, with responsive changes at 1080, 900, 740, 560, 400 and 360 px. Workspace tests check pressed choices and offline assets. `designs/index.html` shows each part, shared and own.
 
 This document holds the rules of the app only.
 

@@ -86,7 +86,7 @@ The name of the app is Compound in `es` and in `en`.
 
 ## Screen
 
-- **CALC-14** Each calculator is a section of one centred column: its fields, its results, a table
+- **CALC-14** Each calculator is a responsive workspace: its fields, its results, a table
   by year for the loan and savings, and **Initial values** (CALC-13). A number field takes a decimal
   keyboard. The results change on each keystroke, with no button. On leaving a field, a valid
   number is written again with the marks of the format: `200000` becomes `200.000` in `es-ES`. The first result is the main
@@ -96,8 +96,7 @@ The name of the app is Compound in `es` and in `en`.
   (CALC-8) show the message in place of the results.
 - **CALC-16** A keystroke keeps the form, so the field keeps its focus. The form is built again
   only when the language, a choice or a reset changes its fields.
-- **CALC-17** A choice is a segmented control. Its knob is one option wide and sits under the
-  chosen option, whatever the number of options: the four of the unknown of simple interest too.
+- **CALC-17** A choice is a segmented control. Each option has its own pressed state and visible highlight, including all four simple interest unknowns.
 - **CALC-18** Under the choice of the unknown of simple interest, a paragraph says what the chosen
   option calculates, which fields to enter and what the result is for. It changes with the choice.
 
@@ -118,3 +117,10 @@ The name of the app is Compound in `es` and in `en`.
   for monthly and annual net pay and, with 14 payments, each extra payment. Compare the
   rounded amounts shown. Display both sets of net amounts, contributions, withholding
   and rates side by side. Single mode ignores the stored B input until comparison resumes.
+
+## Saved scenarios
+
+- **CALC-21** The library starts empty. A valid calculation can be saved under a nonblank name of up to 64 characters. Store the calculator ID, its field texts, format, numeric record ID and name under `pwa-financial-calculator.scenarios`. Local scenarios are separate from v1 input backups and cleared by Delete all data. Invalid stored collections are quarantined. Failed writes show a warning.
+- **CALC-22** Opening loads a copy over that calculator's current inputs. Editing retains the ID until explicit save or leaving the calculator. New starts at defaults. Ask before enabling a disabled calculator. Duplicating creates an independent entry. Confirm single or multiple deletion.
+- **CALC-23** Search names, filter by calculator, order by most recent save, name or tool, and paginate six at a time. Select page applies to the visible records. Recompute amounts from stored fields using the active number format.
+- **CALC-24** Range controls offer common values for loan, deposit and savings inputs. Direct entry retains the full limits of CALC-9. A slider at its endpoint never changes typed text until moved. During invalid entry, disable saving and dim any prior result.

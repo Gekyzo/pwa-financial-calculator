@@ -1,4 +1,4 @@
-const CACHE = 'pwa-financial-calculator-shell-v4';
+const CACHE = 'pwa-financial-calculator-shell-v5';
 
 const SHELL = [
   './',
@@ -7,6 +7,10 @@ const SHELL = [
   './vendor/design-system/geist.woff2',
   './vendor/design-system/sheet.js',
   './styles.css',
+  './workspace.css',
+  './icons/landscape.svg',
+  './src/scenarios.js',
+  './src/ui/saved.js',
   './icons.svg',
   './manifest.webmanifest',
   './src/app.js',

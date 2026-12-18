@@ -44,7 +44,7 @@ const stylesheets = (html, prefix) =>
   [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(([, href]) => href).filter((href) => href.startsWith(prefix)).map((href) => href.slice(prefix.length));
 
 test('index.html links the shared stylesheet before styles.css', () => {
-  assert.deepEqual(stylesheets(read('index.html'), './'), [`${VENDOR}design-system.css`, 'styles.css']);
+  assert.deepEqual(stylesheets(read('index.html'), './'), [`${VENDOR}design-system.css`, 'styles.css', 'workspace.css']);
 });
 
 test('designs/index.html links the shared stylesheet before styles.css', () => {

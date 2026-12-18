@@ -1,4 +1,4 @@
-import { normalizeInputs } from '#inputs';
+import { alignInputs, normalizeInputs } from '#inputs';
 import { exportJson, exportFilename, importJson, resetAll } from '#storage';
 import { LANGUAGES, LANGUAGE_NAMES, FORMATS, FORMAT_NAMES } from '#i18n';
 import { formatMoney } from '#number';
@@ -12,10 +12,10 @@ import {
   lang,
   chosen,
   chosenFormat,
+  format,
   hand,
   theme,
   off,
-  isOn,
   textOf,
   showToast,
   apply,
@@ -73,9 +73,6 @@ export const applyLanguage = () => {
     themeOption('light', 'settings.themeLight'),
     themeOption('dark', 'settings.themeDark'),
   );
-  document.querySelectorAll('[data-module]').forEach((box) => {
-    box.checked = isOn(box.dataset.module);
-  });
   renderValues();
   render();
   renderOnboarding();
@@ -132,6 +129,6 @@ export const bind = () => {
       return;
     }
     if (!window.confirm(t('import.confirm'))) return;
-    apply(result, { undoText: t('toast.imported') });
+    apply({ state: alignInputs(result.state, format) }, { undoText: t('toast.imported') });
   });
 };

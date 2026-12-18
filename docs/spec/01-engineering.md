@@ -22,12 +22,14 @@
 | `src/install.js` | The install offer state machine | nothing |
 | `src/particles.js` | The particles of a picture and their place in time (optional) | nothing |
 | `src/onboarding.js` | The show rule and the page steps of the walkthrough (optional) | nothing |
+| `src/scenarios.js` | Validate local scenarios, convert formats, save, delete, filter, order and paginate | `calculators`, `i18n`, `inputs` |
+| `src/ui/saved.js` | Saved library, name dialog and scenario actions | `calculators`, `inputs`, `storage`, `scenarios`, `ui/context`, `ui/controls` |
 | `src/ui/context.js` | The values that the views share, the toast, `render`, `commit` and `apply` | `inputs`, `storage`, `i18n`, `onboarding` |
-| `src/ui/controls.js` | The icon builder and the side-action button | `ui/context` |
+| `src/ui/controls.js` | Icon and control builders, result formatting | `ui/context`, `number` |
 | `src/ui/update.js` | The version line, the check, the refresh and the update toast | `version`, `ui/context` |
 | `src/ui/install.js` | The Install button | `install`, `ui/context` |
 | `src/ui/nav.js` | The navigation, the change and the slide of a section | `sections`, `modules`, `ui/context`, `ui/update`, `ui/dust` |
-| `src/ui/calculator.js` | The five calculator sections: their fields, results and table by year | `calculators`, `inputs`, `number`, `ui/context`, `ui/controls` |
+| `src/ui/calculator.js` | The five calculator sections: their fields, results and chart and table by year | `ui/saved`, `calculators`, `inputs`, `number`, `ui/context`, `ui/controls` |
 | `src/ui/settings.js` | Settings, Delete all data (SET-2), and the text of the page in its language | `inputs`, `storage`, `i18n`, `number`, `modules`, `ui/context`, `ui/update`, `ui/onboarding` |
 | `src/ui/dust.js` | The dust of a navigation item (optional) | `particles`, `ui/context`, `ui/controls` |
 | `src/ui/onboarding.js` | The walkthrough (optional) | `onboarding`, `sections`, `storage`, `ui/context`, `ui/controls` |
@@ -109,6 +111,7 @@ The doc keys are in [07-calculators.md](07-calculators.md). The device preferenc
 | `tests/markup.test.js` | `index.html` holds no text of its own; the sheet and the walkthrough markup |
 | `tests/aliases.test.js` | The import map against `package.json`; each `#ds/` alias names a vendored module |
 | `tests/layers.test.js` | The layer rules and `SHELL` (ENG-16) |
+| `tests/scenarios.test.js` | Saved snapshots, format conversion and library queries |
 | `tests/design.test.js` | Each rule of `vendor/design-system/rules.js` over the two stylesheets, `index.html`, `icons.svg`, `src/ui/` and `designs/`, and the parts of `styles.css` (DSV-3) |
 | `tests/vendor.test.js` | The copy of the design system: its hashes, its files, its place in `index.html`, `designs/index.html` and `SHELL`, no copied rule in `styles.css` (DSV-1 to DSV-3) |
 | `tests/png.test.js` | The PNG encoder and decoder of `scripts/png.mjs`, which `npm run icons` uses |

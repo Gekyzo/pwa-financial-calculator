@@ -7,7 +7,7 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
 
 - **SW-1** `src/app.js` registers `sw.js` at each start. With no service worker the app works with
   a connection only.
-- **SW-2** The app shell is the list `SHELL` of `sw.js`: the page, the two stylesheets, the
+- **SW-2** The app shell is the list `SHELL` of `sw.js`: the page, the three stylesheets, the loan landscape, the
   vendored font `geist.woff2` (DSV-2),
   the manifest, each module of `src/`, the vendored `sheet.js` (DSV-2), each catalog,
   `version.json`, each release-notes file (VER-21), the icons of the app and the
@@ -16,7 +16,7 @@ Rules of `sw.js`, `src/version.js`, `version.json`, `scripts/bump-version.mjs`,
 - **SW-3** At its install the worker downloads the full shell past the HTTP cache, so the shell is
   never a mix of two deploys. It then takes control at once (`skipWaiting`, `clients.claim`).
 - **SW-4** At its activation the worker deletes each cache that is not the current one or
-  `pwa-financial-calculator-manifest` (SW-13). The cache name is `pwa-financial-calculator-shell-v4`; it went up for design system 0.7.1 and 0.7.2, and for the release notes.
+  `pwa-financial-calculator-manifest` (SW-13). The cache name is `pwa-financial-calculator-shell-v5` for the responsive workspace and local scenarios.
 - **SW-5** The worker answers only `GET` requests of its own origin.
 - **SW-6** A request is answered stale-while-revalidate: the cached copy at once, and a fresh copy
   goes into the cache in the background for the next start. The query of the URL is ignored for

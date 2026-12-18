@@ -1,6 +1,7 @@
 import { $, ui, storage, t, setRender, showToast, hideToast, toastAction, clickGuardUntil } from '#ui/context';
 import { bind as bindNav, renderNav } from '#ui/nav';
-import { renderCalculators } from '#ui/calculator';
+import { bind as bindSaved } from '#ui/saved';
+import { bind as bindCalculators, renderCalculators } from '#ui/calculator';
 import { bind as bindSettings, applyLanguage } from '#ui/settings';
 import { bind as bindInstall, renderInstall } from '#ui/install';
 import { readVersion, renderVersion, offerUpdate } from '#ui/update';
@@ -9,7 +10,7 @@ import { bind as bindWhatsNew, startWhatsNew, isWhatsNewOpen, closeWhatsNew } fr
 
 const renderAll = () => {
   renderNav();
-  $('title').textContent = t(`nav.${ui.view}`);
+  document.title = t('nav.' + ui.view) + ' · ' + t('app.brand');
   renderCalculators();
   $('settings').hidden = ui.view !== 'settings';
   renderVersion();
@@ -18,6 +19,8 @@ const renderAll = () => {
 setRender(renderAll);
 
 bindNav();
+bindCalculators();
+bindSaved();
 bindSettings();
 bindInstall();
 bindOnboarding();

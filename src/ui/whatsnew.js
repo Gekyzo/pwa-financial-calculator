@@ -61,7 +61,7 @@ export const startWhatsNew = async (running) => {
   $('show-whatsnew').hidden = !entries?.length;
   if (!storage || !running) return;
   // The walkthrough or another sheet covers the screen: the notes wait for the next start.
-  const blocked = ui.onboarding !== null || document.querySelector('.sheet-layer:not([hidden])') !== null;
+  const blocked = ui.onboarding !== null || document.querySelector('.sheet-layer:not([hidden]), dialog[open]') !== null;
   const { show, store } = nextSeen({ entries: entries ?? [], seen: loadSeen(storage), running: running.version, loaded: entries !== null, blocked });
   const save = () => store && saveSeen(storage, store);
   if (show.length) openWhatsNew(show, { done: save });

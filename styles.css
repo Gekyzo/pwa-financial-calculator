@@ -18,7 +18,7 @@
     color: var(--text);
     font: var(--text-m)/1.4 var(--font);
     -webkit-tap-highlight-color: transparent;
-    /* The page keeps out of a cutout on either side (LAY-4); from 600px the rail takes its side. */
+    /* The page keeps out of a cutout on either side (LAY-4). */
     padding-inline-start: env(safe-area-inset-left);
     padding-inline-end: env(safe-area-inset-right);
   }
@@ -29,17 +29,7 @@
     color: inherit;
   }
 
-  /* From 600px the fixed rail stands at the side of the hand (LAY-2): the body pads that side (LAY-4). */
-  @media (min-width: 600px) {
-    body {
-      padding-right: calc(var(--rail-width) + env(safe-area-inset-right));
-    }
 
-    [data-hand="left"] body {
-      padding-right: env(safe-area-inset-right);
-      padding-left: calc(var(--rail-width) + env(safe-area-inset-left));
-    }
-  }
 }
 
 @layer screens {
@@ -100,197 +90,20 @@
 
   /* @component calc
      @scope calculators
-     @summary A calculator section: its fields, its results, a table by year and the reset button. One centred column; the results update as the user types.
-     @part calc-form           The fields of the calculator.
-     @part calc-choice         A choice field: its name, then a segmented control.
-     @part calc-choice-label   The name of a choice field.
-     @part calc-choice-about   The paragraph about the chosen option, under the segmented control.
-     @part calc-error          The message under a field that is not valid.
-     @part calc-results        The grid of the result cards.
-     @part calc-result         One result: its name, then its value.
-     @part calc-result-label   The name of a result.
-     @part calc-result-value   The value of a result.
-     @part calc-message        A message in place of the results, when the values have no result.
-     @part calc-schedule       The details box of the table by year.
-     @part calc-schedule-title The summary that opens the table.
-     @part calc-table-box      The box that scrolls a wide table on its own.
-     @part calc-table          The table by year.
-     @part calc-reset          The button that puts back the initial values.
-     @variant main  On calc-result: the first result, larger, across the grid.
-     @variant comparison  On calc-result, display the amounts for A and B side by side.
-     @state data-stale  On calc-results and calc-schedule: a field is not valid, so the results are old.
-     @example <section class="calc" style="width: 100%"><form class="calc-form"><div><label class="field"><input class="input field-input" type="text" placeholder="Amount" value="200000"><span class="field-label">Amount (€)</span></label><span class="calc-error"></span></div><div class="calc-choice"><span class="calc-choice-label">Interest paid</span><div class="segmented"><button class="segment" type="button" aria-pressed="true">At maturity</button><button class="segment" type="button" aria-pressed="false">Monthly</button></div></div></form><div class="calc-results"><div class="calc-result main"><span class="calc-result-label">Monthly payment</span><span class="calc-result-value">€969.36</span></div><div class="calc-result"><span class="calc-result-label">Total interest</span><span class="calc-result-value">€90,806.25</span></div><div class="calc-result"><span class="calc-result-label">Total paid</span><span class="calc-result-value">€290,806.25</span></div></div><details class="calc-schedule" open><summary class="calc-schedule-title">Table by year</summary><div class="calc-table-box"><table class="calc-table"><thead><tr><th>Year</th><th>Repaid</th><th>Owed</th></tr></thead><tbody><tr><td>1</td><td>€5,307.29</td><td>€194,692.71</td></tr></tbody></table></div></details><button class="button quiet calc-reset" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#refresh"/></svg><span>Initial values</span></button></section> */
-  .calc {
-    width: 100%;
-    max-width: var(--content-max);
-    margin-inline: auto;
-    padding: 0 var(--space-4) var(--space-6);
-  }
-
-  .calc-form {
-    display: grid;
-    gap: var(--space-1);
-  }
-
-  .calc-choice {
-    margin-top: var(--space-4);
-  }
-
-  .calc-choice-label {
-    color: var(--muted);
-    font-size: var(--text-xs);
-  }
-
-  .calc-choice .segmented {
-    margin-top: var(--space-1);
-  }
-
-  .calc-choice-about {
-    margin: var(--space-2) 0 0;
-    padding-inline: var(--space-1);
-    color: var(--muted);
-    font-size: var(--text-xs);
-  }
-
-  .calc-error {
-    display: block;
-    min-height: var(--space-4);
-    padding: var(--space-half) var(--space-3) 0;
-    color: var(--danger);
-    font-size: var(--text-xs);
-  }
-
-  .calc-results {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-2);
-    margin-top: var(--space-4);
-    transition: opacity var(--motion);
-  }
-
-  .calc-results[data-stale],
-  .calc-schedule[data-stale] {
-    opacity: 0.45;
-  }
-
-  .calc-result {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    padding: var(--space-3) var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-l);
-    background: var(--surface);
-  }
-
-  .calc-result:has(+ .comparison):nth-child(2) {
-    grid-column: 1 / -1;
-  }
-
-  .calc-result.comparison {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-2);
-  }
-
-  .comparison > .calc-result-label {
-    grid-column: 1 / -1;
-  }
-
-  .comparison .calc-result-value {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-1);
-  }
-
-  .calc-result.main {
-    grid-column: 1 / -1;
-    border-color: var(--primary);
-    background: var(--done-soft);
-  }
-
-  .calc-result-label {
-    color: var(--muted);
-    font-size: var(--text-xs);
-  }
-
-  .calc-result-value {
-    font-size: var(--text-m);
-    font-weight: var(--weight-strong);
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-  }
-
-  .calc-result.main .calc-result-value {
-    color: var(--done);
-    font-size: var(--text-xl);
-  }
-
-  .calc-message {
-    grid-column: 1 / -1;
-    margin: 0;
-    color: var(--danger);
-  }
-
-  .calc-schedule {
-    margin-top: var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-l);
-    background: var(--surface);
-    overflow: hidden;
-  }
-
-  .calc-schedule-title {
-    display: flex;
-    align-items: center;
-    min-height: var(--tap);
-    padding: 0 var(--space-4);
-    font-weight: var(--weight-strong);
-    cursor: pointer;
-  }
-
-  .calc-table-box {
-    overflow-x: auto;
-    border-top: 1px solid var(--line);
-  }
-
-  .calc-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--text-s);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .calc-table th,
-  .calc-table td {
-    padding: var(--space-2) var(--space-3);
-    text-align: end;
-    white-space: nowrap;
-  }
-
-  .calc-table th {
-    color: var(--muted);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-normal);
-  }
-
-  .calc-table th:first-child,
-  .calc-table td:first-child {
-    text-align: start;
-  }
-
-  .calc-table tbody tr + tr {
-    border-top: 1px solid var(--line);
-  }
-
-  .calc-reset {
-    margin-top: var(--space-4);
-  }
+     @summary The calculator workspace. The responsive layout is in workspace.css.
+     @state stale            Last valid result while correcting input.
+     @part top              Main navigation.
+     @part brand            Link to the first active calculator.
+     @part utilities        Saved scenarios and settings.
+     @part compact          Compact navigation.
+     @part picker           Labeled native picker.
+     @part logo             Compound symbol.
+     @part preferences-grid Settings groups.
+     @example <section class="calc"></section> */
 
   /* @component settings
      @scope settings
-     @summary The Settings section: groups of settings rows (list-group) under a list-group-head, then the about lines. One centred column from 600px. A row of Preferences holds a real select laid over it, so a tap opens the native picker.
+     @summary The Settings section: groups of settings rows (list-group) under a list-group-head, then the about lines. Responsive preference groups. A row of Preferences holds a real select laid over it, so a tap opens the native picker.
      @example <section class="settings" style="width: 100%"><h2 class="list-group-head">Preferences</h2><div class="list-group"><div class="settings-row"><span class="settings-row-label">Language</span><span class="settings-row-value">English</span><span class="chevron" aria-hidden="true">›</span><select class="select" aria-label="Language"><option>English</option></select></div></div></section> */
   .settings {
     width: 100%;

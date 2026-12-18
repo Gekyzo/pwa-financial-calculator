@@ -4,6 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+- Adopt responsive calculator workspaces with interactive balance charts, hash navigation, localized scenario storage and offline shell v5.
 - Compare two gross salaries using the same payment schedule and show signed net differences.
 - Add offline Spanish payroll estimates with 2026 withholding and employee contribution rules.
 

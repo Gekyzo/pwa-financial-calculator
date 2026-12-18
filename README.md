@@ -1,6 +1,6 @@
 # Compound
 
-An offline Android PWA with four calculators of money, in Spanish and English:
+Compound is an offline financial calculator for phones and desktops, available in Spanish and English.
 
 - **Loan / mortgage:** the monthly payment (French amortisation), the total interest and a table
   by year.
@@ -9,6 +9,11 @@ An offline Android PWA with four calculators of money, in Spanish and English:
 - **Savings:** an initial amount and a monthly contribution with monthly compounding, and a table
   by year.
 - **Simple interest:** `I = P·r·t`, solved for any one of the four.
+- **Salary** estimates Spanish take-home pay for 12 or 14 payments and compares two gross salaries.
+
+Use the sliders or enter exact values. Loan and savings schedules switch between chart and table.
+Use **Save scenario** to keep a named copy. **Saved** lets you reopen, edit, duplicate or delete
+scenarios. They stay on this device. JSON backup covers current calculator inputs only.
 
 The results change as you type. Each calculator keeps its last values on the device. Plain HTML,
 CSS and ES modules: no build step and no dependencies. Made from `pwa-template`.
@@ -43,7 +48,6 @@ Set the repository's Pages source to "GitHub Actions" once.
 
 The shared tokens, components and layouts come from `pwa-design-system`, copied into
 `vendor/design-system/` by `npm run ds`; `SOURCE.json` there names the version and the commit.
-`index.html` loads `vendor/design-system/design-system.css`, then `styles.css`, which holds the
-parts of the app only. Change a shared part in `pwa-design-system`, then run `npm run ds`; never
+`index.html` loads `vendor/design-system/design-system.css`, then `styles.css` and `workspace.css` for the responsive calculator screens. Change a shared part in `pwa-design-system`, then run `npm run ds`; never
 edit `vendor/` by hand. Open `/designs/` on the dev server for the catalogue.
 `docs/spec/04-design-system.md` has the rules of the app and points to the shared ones.

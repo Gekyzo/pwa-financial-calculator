@@ -65,7 +65,6 @@ document.documentElement.dataset.theme = theme;
 
 // The modules that the user turned off (MOD-2).
 export let off = storage ? loadModules(storage) : [];
-export const isOn = (id) => !off.includes(id);
 export let navMotion = false;
 
 // The text of a message of a pure module.
@@ -106,7 +105,7 @@ export let toastAction = null;
 // `undo` is the doc to go back to; `action` is { label, run } for any other button.
 export const showToast = (text, { undo = null, action = null, ms = undo || action ? UNDO_MS : MESSAGE_MS } = {}) => {
   clearTimeout(toastTimer);
-  toastAction = undo ? { label: t('toast.undo'), run: () => commit(undo) } : action;
+  toastAction = undo ? { label: t('toast.undo'), run: () => commit(alignInputs(undo, format)) } : action;
   $('toast-text').textContent = text;
   $('toast-action').textContent = toastAction?.label ?? '';
   $('toast-action').hidden = !toastAction;
@@ -127,10 +126,10 @@ export const setRender = (fn) => {
 };
 export const render = () => renderer();
 
-export const commit = (next) => {
+export const commit = (next, redraw = true) => {
   state = next;
   const saved = storage !== null && saveDoc(storage, INPUTS_KEY, state);
-  render();
+  if (redraw) render();
   return saved;
 };
 

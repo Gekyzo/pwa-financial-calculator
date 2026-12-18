@@ -38,8 +38,19 @@ test('styles.css has one version of a shared component, list-group in settings (
   assert.deepEqual([...read('styles.css').matchAll(/\/\*\s*@extends\s+([\w-]+)/g)].map(([, name]) => name), ['list-group']);
 });
 
-test('a choice sizes and places the knob of its segmented for any number of options (CALC-17)', () => {
+test('each option identifies its pressed state and has a visible selection (CALC-17)', () => {
   const view = read('src/ui/calculator.js');
-  assert.match(view, /setProperty\('--segment-count', String\(field\.options\.length\)\)/);
-  assert.match(view, /setProperty\('--segment-index'/);
+  assert.match(view, /options\.map\(/);
+  assert.ok(view.includes('aria-pressed="${choices[name] === x}"'));
+  assert.match(read('workspace.css'), /\.choices button\[aria-pressed=['"]true['"]\]/);
+});
+
+test('the workspace loads its responsive styles and illustration offline', () => {
+  const worker = read('sw.js');
+  assert.match(files.html, /href="\.\/workspace\.css"/);
+  assert.match(read('workspace.css'), /icons\/landscape\.svg/);
+  for (const asset of ['workspace.css', 'icons/landscape.svg']) {
+    assert.ok(worker.includes(`'./${asset}'`));
+    assert.ok(read(asset).length);
+  }
 });

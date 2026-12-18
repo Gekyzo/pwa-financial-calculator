@@ -3,23 +3,53 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-    <meta name="theme-color" content="#f4f3f1" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f5f7f8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d191b" media="(prefers-color-scheme: dark)">
     <title>Calculadora financiera - Compound</title>
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <link rel="stylesheet" href="./vendor/design-system/design-system.css">
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./workspace.css">
   </head>
   <body>
     <header class="app-header">
-      <div class="app-header-text">
-        <h1 id="title" class="app-header-title"></h1>
-        <p id="subtitle" class="app-header-subtitle"></p>
+      <div class="top">
+        <a class="brand" href="#loan"><svg class="icon logo" aria-hidden="true"><use href="icons.svg#brand"/></svg><span data-i18n="app.brand"></span></a>
+        <nav data-i18n-attr="aria-label:nav.label">
+          <button class="nav-item" type="button" data-view="loan">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#loan"/></svg>
+            <span data-i18n="nav.loan"></span>
+          </button>
+          <button class="nav-item" type="button" data-view="deposit">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#deposit"/></svg>
+            <span data-i18n="nav.deposit"></span>
+          </button>
+          <button class="nav-item" type="button" data-view="savings">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#savings"/></svg>
+            <span data-i18n="nav.savings"></span>
+          </button>
+          <button class="nav-item" type="button" data-view="interest">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#interest"/></svg>
+            <span data-i18n="nav.interest"></span>
+          </button>
+          <button class="nav-item" type="button" data-view="salary">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#salary"/></svg>
+            <span data-i18n="nav.salary"></span>
+          </button>
+        </nav>
+        <div class="utilities">
+          <a href="#saved" id="saved-link" data-i18n-attr="aria-label:nav.saved"><svg class="icon" aria-hidden="true"><use href="icons.svg#saved"/></svg><span data-i18n="nav.saved"></span></a>
+          <button class="nav-item" type="button" data-view="settings">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#settings"/></svg>
+            <span data-i18n="nav.settings"></span>
+          </button>
+        </div>
       </div>
+      <div class="compact"><label class="picker"><span data-i18n="workspace.calculator"></span><select id="route"></select></label></div>
     </header>
-
+    <dialog id="scenario-dialog" aria-labelledby="dialogTitle"></dialog>
     <div id="toast" class="toast" role="status" aria-live="polite" hidden>
       <span id="toast-text" class="toast-text"></span>
       <button id="toast-action" class="button strong" type="button" hidden></button>
@@ -32,92 +62,76 @@
       <section id="interest" class="calc" hidden></section>
       <section id="salary" class="calc" hidden></section>
 
+      <section id="saved" hidden></section>
       <section id="settings" class="settings" hidden>
-        <h2 class="list-group-head" data-i18n="settings.backup"></h2>
-        <div class="list-group">
-          <button id="export" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.export"></span><span class="chevron" aria-hidden="true">›</span></button>
-          <button id="import" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.import"></span><span class="chevron" aria-hidden="true">›</span></button>
-          <button id="reset" class="settings-row danger" type="button"><span class="settings-row-label" data-i18n="settings.reset"></span></button>
-        </div>
-        <h2 class="list-group-head" data-i18n="settings.preferences"></h2>
-        <div class="list-group">
-          <div class="settings-row">
-            <span class="settings-row-label" data-i18n="settings.language"></span>
-            <span id="language-value" class="settings-row-value"></span>
-            <span class="chevron" aria-hidden="true">›</span>
-            <select id="language" class="select" data-i18n-attr="aria-label:settings.language"></select>
+        <h1 data-i18n="nav.settings"></h1>
+        <div class="preferences-grid">
+          <div>
+            <h2 class="list-group-head" data-i18n="settings.backup"></h2>
+            <div class="list-group">
+              <button id="export" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.export"></span><span class="chevron" aria-hidden="true">›</span></button>
+              <button id="import" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.import"></span><span class="chevron" aria-hidden="true">›</span></button>
+              <button id="reset" class="settings-row danger" type="button"><span class="settings-row-label" data-i18n="settings.reset"></span></button>
+            </div>
+            <p data-i18n="workspace.backup"></p>
           </div>
-          <div class="settings-row">
-            <span class="settings-row-label" data-i18n="settings.format"></span>
-            <span id="format-value" class="settings-row-value"></span>
-            <span class="chevron" aria-hidden="true">›</span>
-            <select id="format" class="select" data-i18n-attr="aria-label:settings.format"></select>
+          <div>
+            <h2 class="list-group-head" data-i18n="settings.preferences"></h2>
+            <div class="list-group">
+              <div class="settings-row">
+                <span class="settings-row-label" data-i18n="settings.language"></span>
+                <span id="language-value" class="settings-row-value"></span>
+                <span class="chevron" aria-hidden="true">›</span>
+                <select id="language" class="select" data-i18n-attr="aria-label:settings.language"></select>
+              </div>
+              <div class="settings-row">
+                <span class="settings-row-label" data-i18n="settings.format"></span>
+                <span id="format-value" class="settings-row-value"></span>
+                <span class="chevron" aria-hidden="true">›</span>
+                <select id="format" class="select" data-i18n-attr="aria-label:settings.format"></select>
+              </div>
+              <div class="settings-row">
+                <span class="settings-row-label" data-i18n="settings.hand"></span>
+                <span id="hand-value" class="settings-row-value"></span>
+                <span class="chevron" aria-hidden="true">›</span>
+                <select id="hand" class="select" data-i18n-attr="aria-label:settings.hand"></select>
+              </div>
+              <div class="settings-row">
+                <span class="settings-row-label" data-i18n="settings.theme"></span>
+                <span id="theme-value" class="settings-row-value"></span>
+                <span class="chevron" aria-hidden="true">›</span>
+                <select id="theme" class="select" data-i18n-attr="aria-label:settings.theme"></select>
+              </div>
+            </div>
+            <h2 class="list-group-head" data-i18n="settings.modules"></h2>
+            <div class="list-group">
+              <label class="switch"><span data-i18n="nav.loan"></span><input class="switch-input" type="checkbox" role="switch" data-module="loan"></label>
+              <label class="switch"><span data-i18n="nav.deposit"></span><input class="switch-input" type="checkbox" role="switch" data-module="deposit"></label>
+              <label class="switch"><span data-i18n="nav.savings"></span><input class="switch-input" type="checkbox" role="switch" data-module="savings"></label>
+              <label class="switch"><span data-i18n="nav.interest"></span><input class="switch-input" type="checkbox" role="switch" data-module="interest"></label>
+              <label class="switch"><span data-i18n="nav.salary"></span><input class="switch-input" type="checkbox" role="switch" data-module="salary"></label>
+            </div>
           </div>
-          <div class="settings-row">
-            <span class="settings-row-label" data-i18n="settings.hand"></span>
-            <span id="hand-value" class="settings-row-value"></span>
-            <span class="chevron" aria-hidden="true">›</span>
-            <select id="hand" class="select" data-i18n-attr="aria-label:settings.hand"></select>
+          <div id="install-group" hidden>
+            <h2 class="list-group-head" data-i18n="settings.app"></h2>
+            <div class="list-group">
+              <button id="install" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.install"></span><span class="chevron" aria-hidden="true">›</span></button>
+            </div>
           </div>
-          <div class="settings-row">
-            <span class="settings-row-label" data-i18n="settings.theme"></span>
-            <span id="theme-value" class="settings-row-value"></span>
-            <span class="chevron" aria-hidden="true">›</span>
-            <select id="theme" class="select" data-i18n-attr="aria-label:settings.theme"></select>
+          <div>
+            <h2 class="list-group-head" data-i18n="settings.help"></h2>
+            <div class="list-group">
+              <button id="show-onboarding" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.onboarding"></span><span class="chevron" aria-hidden="true">›</span></button>
+              <button id="show-whatsnew" class="settings-row" type="button" hidden><span class="settings-row-label" data-i18n="settings.whatsNew"></span><span class="chevron" aria-hidden="true">›</span></button>
+            </div>
           </div>
+          <footer class="about">
+            <p class="about-line"><span id="version"></span><span id="version-status" class="version-status" role="status" data-status="checking"><svg data-for="checking" class="icon small" aria-hidden="true"><use href="icons.svg#refresh"/></svg><svg data-for="current" class="icon small" aria-hidden="true"><use href="icons.svg#check-circle"/></svg><svg data-for="outdated" class="icon small" aria-hidden="true"><use href="icons.svg#download"/></svg><svg data-for="unknown" class="icon small" aria-hidden="true"><use href="icons.svg#offline"/></svg><span id="version-status-text" class="version-status-text"></span></span></p>
+            <button id="update" class="button accent" type="button" hidden><span data-i18n="settings.update"></span></button>
+          </footer>
         </div>
-        <h2 class="list-group-head" data-i18n="settings.modules"></h2>
-        <div class="list-group">
-          <label class="switch"><span data-i18n="nav.loan"></span><input class="switch-input" type="checkbox" role="switch" data-module="loan"></label>
-          <label class="switch"><span data-i18n="nav.deposit"></span><input class="switch-input" type="checkbox" role="switch" data-module="deposit"></label>
-          <label class="switch"><span data-i18n="nav.savings"></span><input class="switch-input" type="checkbox" role="switch" data-module="savings"></label>
-          <label class="switch"><span data-i18n="nav.interest"></span><input class="switch-input" type="checkbox" role="switch" data-module="interest"></label>
-          <label class="switch"><span data-i18n="nav.salary"></span><input class="switch-input" type="checkbox" role="switch" data-module="salary"></label>
-        </div>
-        <div id="install-group" hidden>
-          <h2 class="list-group-head" data-i18n="settings.app"></h2>
-          <div class="list-group">
-            <button id="install" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.install"></span><span class="chevron" aria-hidden="true">›</span></button>
-          </div>
-        </div>
-        <h2 class="list-group-head" data-i18n="settings.help"></h2>
-        <div class="list-group">
-          <button id="show-onboarding" class="settings-row" type="button"><span class="settings-row-label" data-i18n="settings.onboarding"></span><span class="chevron" aria-hidden="true">›</span></button>
-          <button id="show-whatsnew" class="settings-row" type="button" hidden><span class="settings-row-label" data-i18n="settings.whatsNew"></span><span class="chevron" aria-hidden="true">›</span></button>
-        </div>
-        <footer class="about">
-          <p class="about-line"><span id="version"></span><span id="version-status" class="version-status" role="status" data-status="checking"><svg data-for="checking" class="icon small" aria-hidden="true"><use href="icons.svg#refresh"/></svg><svg data-for="current" class="icon small" aria-hidden="true"><use href="icons.svg#check-circle"/></svg><svg data-for="outdated" class="icon small" aria-hidden="true"><use href="icons.svg#download"/></svg><svg data-for="unknown" class="icon small" aria-hidden="true"><use href="icons.svg#offline"/></svg><span id="version-status-text" class="version-status-text"></span></span></p>
-          <button id="update" class="button accent" type="button" hidden><span data-i18n="settings.update"></span></button>
-        </footer>
       </section>
     </main>
-
-    <nav class="nav-bar" data-i18n-attr="aria-label:nav.label">
-      <button class="nav-item" type="button" data-view="loan">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#loan"/></svg>
-        <span data-i18n="nav.loan"></span>
-      </button>
-      <button class="nav-item" type="button" data-view="deposit">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#deposit"/></svg>
-        <span data-i18n="nav.deposit"></span>
-      </button>
-      <button class="nav-item" type="button" data-view="savings">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#savings"/></svg>
-        <span data-i18n="nav.savings"></span>
-      </button>
-      <button class="nav-item" type="button" data-view="interest">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#interest"/></svg>
-        <span data-i18n="nav.interest"></span>
-      </button>
-      <button class="nav-item" type="button" data-view="salary">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#salary"/></svg>
-        <span data-i18n="nav.salary"></span>
-      </button>
-      <button class="nav-item" type="button" data-view="settings">
-        <svg class="icon" aria-hidden="true"><use href="icons.svg#settings"/></svg>
-        <span data-i18n="nav.settings"></span>
-      </button>
-    </nav>
 
     <div id="whatsnew-sheet" class="sheet-layer" hidden>
       <div id="whatsnew-veil" class="sheet-veil"></div>
@@ -185,6 +199,8 @@
           "#ui/controls": "./src/ui/controls.js",
           "#ui/install": "./src/ui/install.js",
           "#ui/nav": "./src/ui/nav.js",
+          "#scenarios": "./src/scenarios.js",
+          "#ui/saved": "./src/ui/saved.js",
           "#ui/calculator": "./src/ui/calculator.js",
           "#ui/settings": "./src/ui/settings.js",
           "#particles": "./src/particles.js",

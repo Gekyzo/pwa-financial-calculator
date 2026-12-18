@@ -4,6 +4,7 @@ Technical changes, newest first. What a user sees of a version goes to `release-
 
 ## Unreleased
 
+- Cache five calculator landscapes in a shared SVG and select each scene by fragment.
 - Extend the sticky mobile result across the scroll area while retaining the form gutters.
 - Give sticky mobile results an opaque backing independent of stale result opacity.
 - Move compact navigation below the scroll area and hide the brand at widths up to 560px.

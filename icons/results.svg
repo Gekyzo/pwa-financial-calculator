@@ -1,0 +1,72 @@
+<svg viewBox="0 0 440 200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <path id="pine" d="M0 0L-8 22H-5L-13 39H-8L-18 59H-12L-21 77H-2V90H2V77H21L12 59H18L8 39H13L5 22H8Z"/>
+ <path id="bird" d="M0 0q6 0 9 5Q12 0 19 0" fill="none" stroke="#22695d" stroke-width="1.7" stroke-linecap="round"/>
+
+ <style>.scene { display: none } .scene:target { display: inline }</style>
+ <g id="coin">
+  <circle r="13" fill="#b67032"/><circle cy="-2" r="13" fill="#ffcf70"/>
+  <circle cy="-2" r="9" stroke="#e39541" stroke-width="2" fill="none"/>
+  <path d="M-5-7L-2-9L5 2L2 4Z" fill="#ffeca9"/>
+ </g>
+ <g id="building">
+  <path fill="#fff9e6" d="M0 0H43V120H0Z"/><path fill="#83b9a6" d="M43 0H61V120H43Z"/>
+  <path stroke="#22685e" stroke-width="6" d="M-3 0H64"/>
+  <path stroke="#327c6e" stroke-width="8" stroke-dasharray="10 8" d="M10 10V109M22 10V109M34 10V109"/>
+  <path stroke="#ffd686" stroke-width="8" d="M22 28V38M34 46V56M10 64V74"/>
+ </g>
+</defs>
+<circle cx="314" cy="73" r="44" fill="#ffcc72"/>
+<g fill="#fafff9"><path d="M93 66q8-10 21-8q10-21 31-4q14-3 24 12M330 50q11-12 21-9q16-22 35 0q11 0 15 9"/></g>
+<use href="#bird" transform="translate(191 35) rotate(-8)"/><use href="#bird" transform="translate(215 25) scale(.65)"/><use href="#bird" transform="translate(173 47) scale(.55)"/>
+<path fill="#b9e2d3" d="M0 200Q54 140 116 120L187 88L231 106L330 78L356 88L414 55L440 65V200"/>
+<path fill="#86c8b4" d="M48 200L168 121L280 147L368 98L440 80V200"/>
+<path fill="#53aa93" d="M63 200Q151 135 261 153Q391 112 440 95V200"/>
+<g fill="#348c78"><use href="#pine" transform="translate(168 85) scale(.85)"/><use href="#pine" transform="translate(148 108) scale(.6)"/><use href="#pine" transform="translate(360 72)"/><use href="#pine" transform="translate(398 46) scale(1.3)"/></g>
+
+<g class="scene" id="deposit">
+ <path fill="#a3cdb6" d="M196 98H338V165H196Z"/>
+ <path stroke="#fff9e6" stroke-width="16" d="M211 101V156M248 101V156M285 101V156M322 101V156"/>
+ <path stroke="#28655a" stroke-width="7" d="M190 101H343M194 154H339M187 162H346"/>
+ <path fill="#fff9e6" d="M181 98L266 49L352 98Z"/>
+ <path fill="none" stroke="#123f39" stroke-width="8" d="M179 98L266 47L354 98"/>
+ <use href="#coin" x="266" y="80"/>
+</g>
+<g class="scene" id="savings">
+ <path fill="#156454" d="M195 97Q175 62 221 55Q226 22 266 38Q306 10 324 57Q372 83 331 109Q339 147 275 130Q228 148 217 122Q184 121 195 97"/>
+ <path fill="#348c78" d="M195 97Q175 62 221 55Q226 22 266 38Q306 10 324 57Q306 95 264 86Q236 113 195 97"/>
+ <path fill="#ffe2a5" d="M253 165L261 121L225 93L261 110L265 62L272 103L311 73L273 117L280 165Z"/>
+ <use href="#coin" x="220" y="78"/><use href="#coin" x="251" y="54"/><use href="#coin" x="295" y="55"/><use href="#coin" x="312" y="109"/><use href="#coin" x="239" y="123"/>
+</g>
+<g class="scene" id="invest">
+ <path fill="#22685e" d="M141 165L226 76L252 103L302 39L397 166Z"/>
+ <path fill="#579f88" d="M190 165L302 39L277 113L290 138L282 165Z"/>
+ <path fill="#fff9e6" d="M258 89L302 39L344 95L311 80L296 93L287 76Z"/>
+ <path fill="#fff9e6" d="M199 104L226 76L249 101L225 94L217 104L214 96Z"/>
+ <path stroke="#15493f" stroke-width="4" d="M302 42V7"/>
+ <path fill="#ed9846" d="M304 7L346 18L304 29Z"/>
+ <path fill="#ffdf9a" d="M236 164Q316 139 291 131Q260 119 305 105L299 111Q281 121 305 127Q333 140 258 164Z"/>
+</g>
+<g class="scene" id="interest">
+ <path fill="#28655a" d="M249 165L261 85H283L299 165Z"/>
+ <path fill="#fff9e6" d="M257 165L265 85H275L282 165Z"/>
+ <path fill="#123f39" d="M235 163H306V171H235ZM266 135H277V163H266Z"/>
+ <g transform="translate(270 86) rotate(24)">
+  <path id="blade" fill="#fff9e6" stroke="#22685e" stroke-width="3" d="M0 0V-72H24L14-16H0"/>
+  <use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/>
+  <use href="#coin"/>
+ </g>
+</g>
+<g class="scene" id="salary">
+ <path stroke="#164f46" stroke-width="4" d="M270 65V19"/>
+ <use href="#building" x="238" y="49"/>
+ <use href="#building" transform="translate(197 94) scale(.8 .6)"/>
+ <use href="#building" transform="translate(291 82) scale(.9 .7)"/>
+ <path fill="#143f39" d="M251 166V139H279V166"/>
+ <path fill="#ffcc72" d="M255 165V143H263V165M267 165V143H275V165"/>
+</g>
+<path fill="#318873" d="M18 200Q148 139 279 163Q395 166 440 127V200"/>
+<path fill="#ffdf9a" d="M239 161H258Q313 169 261 184L242 200H183Q198 186 248 178Q276 171 239 161"/>
+<g fill="#156454"><use href="#pine" transform="translate(125 98) scale(.92)"/><use href="#pine" transform="translate(376 77) scale(1.18)"/><path d="M84 188Q154 130 182 158Q192 135 212 162L218 174ZM298 171Q309 143 330 154Q337 123 362 143L401 174Z"/></g>
+<g fill="#0c5046"><use href="#pine" transform="translate(420 29) scale(1.85)"/><path d="M0 200Q88 165 195 186L214 200M247 200Q337 153 440 150V200"/></g>
+</svg>

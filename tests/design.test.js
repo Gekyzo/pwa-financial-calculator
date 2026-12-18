@@ -45,11 +45,16 @@ test('each option identifies its pressed state and has a visible selection (CALC
   assert.match(read('workspace.css'), /\.choices button\[aria-pressed=['"]true['"]\]/);
 });
 
-test('the workspace loads its responsive styles and illustration offline', () => {
+test('the workspace loads its responsive styles and illustrations offline', () => {
   const worker = read('sw.js');
   assert.match(files.html, /href="\.\/workspace\.css"/);
+  const scenes = read('icons/results.svg');
+  for (const id of ['deposit', 'savings', 'invest', 'interest', 'salary']) {
+    assert.ok(read('workspace.css').includes(`icons/results.svg#${id}`));
+    assert.ok(scenes.includes(`id="${id}"`));
+  }
   assert.match(read('workspace.css'), /icons\/landscape\.svg/);
-  for (const asset of ['workspace.css', 'icons/landscape.svg']) {
+  for (const asset of ['workspace.css', 'icons/landscape.svg', 'icons/results.svg']) {
     assert.ok(worker.includes(`'./${asset}'`));
     assert.ok(read(asset).length);
   }
